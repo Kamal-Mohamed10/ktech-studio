@@ -1,5 +1,5 @@
 import type { Project } from "@/lib/site";
-import { ProjectMock } from "./ProjectMock";
+import { ProjectMock, ScreenshotMock } from "./ProjectMock";
 
 export function ProjectCard({
   project,
@@ -17,15 +17,19 @@ export function ProjectCard({
     <article className="group reveal flex flex-col">
       <div
         className={`relative flex items-center overflow-hidden rounded-[var(--radius-card)] border border-line bg-[radial-gradient(120%_90%_at_50%_0%,#262626_0%,#111_55%,#0a0a0a_100%)] pb-12 transition-colors duration-500 group-hover:border-paper/30 pt-16 ${
-          large ? "min-h-[22rem] sm:min-h-[30rem]" : "min-h-[19rem] sm:min-h-[22rem]"
+          large ? "min-h-[22rem] sm:min-h-[30rem]" : "min-h-[19rem] sm:min-h-[30rem]"
         }`}
       >
         <div
           className={`w-full transition-transform duration-700 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.015] ${
-            large ? "[&>div]:max-w-[44rem]" : ""
+            large && !project.screenshot ? "[&>div]:max-w-[44rem]" : ""
           }`}
         >
-          <ProjectMock kind={project.mock} />
+          {project.screenshot ? (
+            <ScreenshotMock shot={project.screenshot} large={large} />
+          ) : (
+            <ProjectMock kind={project.mock} />
+          )}
         </div>
         <p className="glass-dark label absolute left-4 top-4 rounded-full px-3 py-1.5 text-paper/80">
           {project.label}

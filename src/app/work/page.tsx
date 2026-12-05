@@ -44,9 +44,9 @@ export default function WorkPage() {
         <div role="note" className="glass grid gap-3 rounded-2xl p-6 sm:grid-cols-[10rem_1fr] sm:p-7">
           <p className="label text-faint">A note on honesty</p>
           <p className="leading-relaxed text-paper/80">
-            Concept designs are demonstrations created for fictional businesses to show our approach — they are
-            not client projects. Lead Flow is a product prototype we developed independently, not commissioned
-            work.
+            Items marked &ldquo;Fictional business&rdquo; are demonstrations created to show our approach — they
+            are not client projects. LeadFlow NYC is a product we developed independently, not commissioned work,
+            and the Zainoubia Café site is a website concept.
           </p>
         </div>
       </Container>

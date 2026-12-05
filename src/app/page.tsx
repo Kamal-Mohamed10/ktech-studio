@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Icon } from "@/components/Icon";
 import { ProjectCard } from "@/components/ProjectCard";
-import { CtaBanner, Marquee, ProcessSteps, ServiceRows } from "@/components/sections";
+import { Capabilities, CtaBanner, ProcessSteps, ServiceRows } from "@/components/sections";
 import { ButtonLink, Container, Photo, Section, SectionHeading, SectionLabel } from "@/components/ui";
 import { challenges, photos, projects, site, type Photo as PhotoType } from "@/lib/site";
 
@@ -119,9 +119,6 @@ export default function HomePage() {
         </Container>
       </div>
 
-      <div className="mt-6">
-        <Marquee items={["Websites", "AI & Automation", "Landing Pages", "Booking Integrations", "Digital Growth", "Ongoing Support"]} />
-      </div>
 
       {/* ------------------------------------------------------- Statement */}
       <Section tone="light" labelledBy="studio-heading">
@@ -188,7 +185,7 @@ export default function HomePage() {
       {/* -------------------------------------------------------- Services */}
       <Section labelledBy="services-heading" className="pt-0 sm:pt-0">
         <Container>
-          <div className="flex flex-col justify-between gap-8 pb-14 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-8 pb-12 md:flex-row md:items-end">
             <SectionHeading
               index="03"
               eyebrow="What we do"
@@ -203,6 +200,10 @@ export default function HomePage() {
               All services
             </ButtonLink>
           </div>
+          <Capabilities
+            className="mb-14"
+            items={["Websites", "AI & Automation", "Landing Pages", "Booking Integrations", "Digital Growth", "Ongoing Support"]}
+          />
           <ServiceRows />
         </Container>
       </Section>

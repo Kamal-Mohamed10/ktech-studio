@@ -298,7 +298,9 @@ export type Project = {
   label: string; // honest status label shown on the card
   summary: string;
   highlights: string[];
-  mock: "studio" | "leadflow" | "barber" | "cafe" | "cleaning";
+  mock: "studio" | "barber" | "cafe" | "cleaning" | "screenshot";
+  /** A real screenshot of the project, shown in a browser frame. Files live in /public/work. */
+  screenshot?: { src: string; alt: string; url: string; width: number; height: number };
   featured?: boolean;
 };
 
@@ -307,6 +309,42 @@ export type Project = {
  * or clearly labeled concepts belong here — never invented clients or results.
  */
 export const projects: Project[] = [
+  {
+    slug: "lead-flow",
+    category: "products",
+    title: "LeadFlow NYC",
+    label: "Independent product · Prototype",
+    summary:
+      "An off-market property intelligence platform for NYC real estate agents and wholesalers. It draws on official public records — ACRIS deed recordings, DOF tax liens and HPD distress filings — to surface potential seller leads with estimated equity spreads.",
+    highlights: ["Next.js + Supabase", "NYC public-records data", "Mapbox address search"],
+    mock: "screenshot",
+    screenshot: {
+      src: "/work/leadflow-nyc.jpg",
+      alt: "LeadFlow NYC landing page: “Find off-market deals before they hit the MLS”, with a sample property card",
+      url: "leadflow-nyc",
+      width: 2400,
+      height: 1500,
+    },
+    featured: true,
+  },
+  {
+    slug: "zainoubia-cafe",
+    category: "websites",
+    title: "Zainoubia Café",
+    label: "Website concept",
+    summary:
+      "A website concept for Zainoubia, a Somali catering café in New York City — warm, welcoming design built around event catering, the menu, and easy ways to get in touch.",
+    highlights: ["HTML & CSS", "Mobile-optimized menu", "Event catering focus"],
+    mock: "screenshot",
+    screenshot: {
+      src: "/work/zainoubia-cafe.jpg",
+      alt: "Zainoubia Café homepage: “Somali Hospitality, Made To Share”, beside a photo of the café's coffee station",
+      url: "zainoubia-cafe",
+      width: 2400,
+      height: 1266,
+    },
+    featured: true,
+  },
   {
     slug: "ktech-studio-website",
     category: "websites",
@@ -319,17 +357,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "lead-flow",
-    category: "products",
-    title: "Lead Flow",
-    label: "Product concept · Prototype",
-    summary:
-      "An independently developed prototype for capturing inquiries in one place, tracking each lead's status, and prompting timely follow-ups.",
-    highlights: ["Unified inquiry inbox", "Lead status tracking", "Follow-up reminders"],
-    mock: "leadflow",
-    featured: true,
-  },
-  {
     slug: "barber-booking-concept",
     category: "concepts",
     title: "Northside Barber Co.",
@@ -338,7 +365,6 @@ export const projects: Project[] = [
       "A booking-first website concept for a neighborhood barbershop: services and prices up front, with appointment booking one tap away.",
     highlights: ["Booking integration layout", "Service menu with prices", "Mobile-first design"],
     mock: "barber",
-    featured: true,
   },
   {
     slug: "cafe-concept",

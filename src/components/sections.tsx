@@ -50,27 +50,23 @@ export function CtaBanner({
   );
 }
 
-/* ------------------------------------------------------------ Marquee */
+/* ------------------------------------------------------- Capabilities */
 
-export function Marquee({ items }: { items: string[] }) {
-  const row = (hidden: boolean) => (
-    <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
-      {items.map((item) => (
-        <li key={item} className="flex items-center">
-          <span className="px-6 text-5xl tracking-[-0.04em] sm:px-10 sm:text-7xl">{item}</span>
-          <span className="font-serif text-4xl italic text-faint sm:text-6xl" aria-hidden="true">
-            ✳
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
+/** Static list of what the studio builds — a quiet, scannable strip. */
+export function Capabilities({ items, className = "" }: { items: string[]; className?: string }) {
   return (
-    <div className="overflow-hidden border-y border-line py-8 sm:py-10">
-      <div className="animate-marquee flex w-max">
-        {row(false)}
-        {row(true)}
-      </div>
+    <div className={className}>
+      <h3 className="sr-only">What we build</h3>
+      <ul className="grid grid-cols-2 border-l border-t border-line sm:grid-cols-3 lg:grid-cols-6">
+        {items.map((item, i) => (
+          <li key={item} className="flex flex-col justify-between gap-6 border-b border-r border-line p-5">
+            <span className="label text-faint" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="text-lg tracking-[-0.02em]">{item}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

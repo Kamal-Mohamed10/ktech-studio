@@ -100,76 +100,6 @@ function StudioMock() {
   );
 }
 
-function LeadFlowMock() {
-  const rows = [
-    ["Website form", "Catering quote", "New"],
-    ["Instagram DM", "Weekend booking", "Replied"],
-    ["Email", "Office cleaning", "Follow up"],
-    ["Website form", "Logo + website", "Won"],
-  ];
-  return (
-    <div className="relative mx-auto w-[84%] max-w-[36rem]">
-      <Browser url="app.leadflow · prototype" light>
-        <div className="grid aspect-[16/10] grid-cols-[22%_1fr] text-[#0a0a0a]">
-          <div className="space-y-1.5 border-r border-black/10 bg-[#f1f0ec] p-2.5 text-[6.5px]">
-            <p className="mb-2 font-semibold">Lead Flow</p>
-            {["Inbox", "Pipeline", "Follow-ups", "Settings"].map((t, i) => (
-              <p key={t} className={`rounded px-1.5 py-1 ${i === 0 ? "bg-black text-white" : "text-black/55"}`}>
-                {t}
-              </p>
-            ))}
-          </div>
-          <div className="p-3">
-            <div className="flex items-center justify-between">
-              <p className="text-[10px] font-semibold tracking-tight">Inquiries</p>
-              <p className="rounded-full border border-black/15 px-2 py-0.5 text-[6px]">This week</p>
-            </div>
-            <div className="mt-2.5 grid grid-cols-3 gap-1.5">
-              {[
-                ["New", "12"],
-                ["Awaiting reply", "4"],
-                ["Follow-ups due", "3"],
-              ].map(([k, v]) => (
-                <div key={k} className="rounded border border-black/10 p-1.5">
-                  <p className="text-[5.5px] text-black/50">{k}</p>
-                  <p className="text-[11px] font-semibold tracking-tight">{v}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-2.5 divide-y divide-black/[0.07] rounded border border-black/10 text-[6px]">
-              {rows.map(([src, what, status]) => (
-                <div key={what} className="grid grid-cols-[1fr_1.3fr_auto] items-center gap-2 px-2 py-1.5">
-                  <span className="text-black/50">{src}</span>
-                  <span className="font-medium">{what}</span>
-                  <span
-                    className={`rounded-full px-1.5 py-0.5 text-[5.5px] ${
-                      status === "New" ? "bg-black text-white" : "border border-black/15 text-black/70"
-                    }`}
-                  >
-                    {status}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </Browser>
-      <PhoneFrame className="absolute -bottom-6 -right-3 w-[24%] sm:-right-6">
-        <div className="aspect-[9/19] bg-[#fafaf8] px-1.5 pt-5 text-[#0a0a0a]">
-          <div className="rounded-lg bg-white p-1.5 shadow ring-1 ring-black/5">
-            <p className="text-[5px] text-black/50">LEAD FLOW · now</p>
-            <p className="mt-0.5 text-[6.5px] font-semibold leading-tight">New inquiry from your website</p>
-          </div>
-          <div className="mt-1.5 rounded-lg bg-white p-1.5 shadow ring-1 ring-black/5">
-            <p className="text-[5px] text-black/50">Reminder</p>
-            <p className="mt-0.5 text-[6.5px] font-semibold leading-tight">Follow up: office cleaning quote</p>
-          </div>
-        </div>
-      </PhoneFrame>
-    </div>
-  );
-}
-
 function ConceptMock({
   photo,
   url,
@@ -236,12 +166,30 @@ function ConceptMock({
   );
 }
 
+/** A real screenshot of the project inside a browser window frame. */
+export function ScreenshotMock({ shot, large = false }: { shot: NonNullable<Project["screenshot"]>; large?: boolean }) {
+  return (
+    <div className={`relative mx-auto w-[90%] ${large ? "max-w-[58rem]" : "max-w-[40rem]"}`}>
+      <Browser url={shot.url}>
+        <Image
+          src={shot.src}
+          alt={shot.alt}
+          width={shot.width}
+          height={shot.height}
+          sizes={large ? "(min-width: 1024px) 58rem, 90vw" : "(min-width: 1024px) 40rem, 90vw"}
+          className="block h-auto w-full"
+        />
+      </Browser>
+    </div>
+  );
+}
+
 export function ProjectMock({ kind }: { kind: Project["mock"] }) {
   switch (kind) {
+    case "screenshot":
+      return null;
     case "studio":
       return <StudioMock />;
-    case "leadflow":
-      return <LeadFlowMock />;
     case "barber":
       return (
         <ConceptMock
