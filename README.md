@@ -18,6 +18,24 @@ Built with **Next.js 16** (App Router), **React 19**, **Tailwind CSS 4** and Typ
 
 Also generated: `sitemap.xml`, `robots.txt`, a favicon (`src/app/icon.svg`) and a social share image (`src/app/opengraph-image.tsx`).
 
+## Concept demo sites
+
+Two full demo websites for **fictional** businesses show prospects what their own site could look like:
+
+| Route | Business |
+| ----- | -------- |
+| `/concepts/hudson-hale-cleaning` | Hudson & Hale Cleaning Co. — NYC home & office cleaning |
+| `/concepts/block-blade-barbershop` | Block & Blade Barbershop — Brooklyn barbershop |
+
+They live in `src/app/(demos)/` and use their own fonts and colors, without the KTech header and footer (the KTech pages are in `src/app/(site)/`). Every demo:
+
+- shows a fixed banner saying it's a concept for a fictional business, with a link back to KTech Studio;
+- uses reserved `555-01xx` phone numbers and `.example` email addresses, and gives no street address;
+- has forms and booking that work on screen but **never send data**;
+- is marked `noindex`, so search engines don't list it as a real business.
+
+Portfolio cards use screenshots of the demos in `public/work/`. If you change a demo, retake its screenshot from a production build (`npm run build && npm start`) so the dev badge doesn't appear.
+
 ## Getting started
 
 ```bash

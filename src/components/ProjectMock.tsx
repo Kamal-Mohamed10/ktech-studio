@@ -190,23 +190,6 @@ export function ProjectMock({ kind }: { kind: Project["mock"] }) {
       return null;
     case "studio":
       return <StudioMock />;
-    case "barber":
-      return (
-        <ConceptMock
-          photo={photos.barber}
-          url="northsidebarber.co"
-          brand="Northside Barber Co."
-          headline={
-            <>
-              Sharp cuts.
-              <br />
-              <em>No waiting around.</em>
-            </>
-          }
-          cta="Book a chair"
-          mobileLine="Cuts, fades & beard trims. Book online in under a minute."
-        />
-      );
     case "cafe":
       return (
         <ConceptMock
@@ -223,25 +206,6 @@ export function ProjectMock({ kind }: { kind: Project["mock"] }) {
           cta="See the menu"
           light
           mobileLine="Open daily 7–3. Seasonal menu and catering for small events."
-        />
-      );
-    case "cleaning":
-      return (
-        <ConceptMock
-          photo={photos.cleaning}
-          url="brightpathclean.com"
-          brand="BRIGHTPATH"
-          serif={false}
-          light
-          headline={
-            <>
-              A spotless home,
-              <br />
-              without the weekend.
-            </>
-          }
-          cta="Get a free quote"
-          mobileLine="Tell us about your space and get a quote within one business day."
         />
       );
   }

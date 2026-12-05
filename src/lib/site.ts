@@ -26,7 +26,7 @@ export const site = {
  * required). Swap any of these for your own photos: put the file in /public
  * and use a path like "/photos/studio.jpg".
  */
-const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=2000&q=80`;
+export const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=2000&q=80`;
 
 export type Photo = { src: string; alt: string };
 
@@ -47,7 +47,6 @@ export const photos = {
   maker: { src: unsplash("photo-1773146916231-e6aeae932080"), alt: "A business owner working at her craft desk" },
   barber: { src: unsplash("photo-1585747860715-2ba37e788b70"), alt: "Barbershop interior with leather chairs" },
   cafe: { src: unsplash("photo-1511081692775-05d0f180a065"), alt: "Café interior with hanging bulbs" },
-  cleaning: { src: unsplash("photo-1758273238415-01ec03d9ef27"), alt: "Mopping a bright, modern living room" },
 } satisfies Record<string, Photo>;
 
 export const navLinks = [
@@ -298,9 +297,11 @@ export type Project = {
   label: string; // honest status label shown on the card
   summary: string;
   highlights: string[];
-  mock: "studio" | "barber" | "cafe" | "cleaning" | "screenshot";
+  mock: "studio" | "cafe" | "screenshot";
   /** A real screenshot of the project, shown in a browser frame. Files live in /public/work. */
   screenshot?: { src: string; alt: string; url: string; width: number; height: number };
+  /** Link to a live concept demo on this site. */
+  demo?: string;
   featured?: boolean;
 };
 
@@ -339,14 +340,40 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "barber-booking-concept",
+    slug: "hudson-hale-cleaning",
     category: "concepts",
-    title: "Northside Barber Co.",
-    label: "Concept design · Fictional business",
+    title: "Hudson & Hale Cleaning Co.",
+    label: "Concept website · Fictional business",
     summary:
-      "A booking-first website concept for a neighborhood barbershop: services and prices up front, with appointment booking one tap away.",
-    highlights: ["Booking integration layout", "Service menu with prices", "Mobile-first design"],
-    mock: "barber",
+      "A complete website for a fictional NYC home and office cleaning company — upfront pricing, service areas across all five boroughs, and a quote request form that makes booking easy.",
+    highlights: ["Free-quote form", "Clear pricing table", "Service-area section"],
+    mock: "screenshot",
+    screenshot: {
+      src: "/work/concept-hudson-hale-cleaning.jpg",
+      alt: "Hudson & Hale Cleaning Co. concept homepage: “A spotless home, without giving up your weekend”",
+      url: "hudsonhale.example",
+      width: 2400,
+      height: 1500,
+    },
+    demo: "/concepts/hudson-hale-cleaning",
+  },
+  {
+    slug: "block-blade-barbershop",
+    category: "concepts",
+    title: "Block & Blade Barbershop",
+    label: "Concept website · Fictional business",
+    summary:
+      "A complete website for a fictional Brooklyn barbershop — a bold, photo-led design with a services and price menu, a gallery of cuts, and an online booking flow.",
+    highlights: ["Online booking flow", "Services & price menu", "Photo gallery"],
+    mock: "screenshot",
+    screenshot: {
+      src: "/work/concept-block-blade-barbershop.jpg",
+      alt: "Block & Blade Barbershop concept homepage: “Sharp cuts. No waiting around.”",
+      url: "blockandblade.example",
+      width: 2400,
+      height: 1500,
+    },
+    demo: "/concepts/block-blade-barbershop",
   },
   {
     slug: "cafe-concept",
@@ -357,15 +384,5 @@ export const projects: Project[] = [
       "A warm, simple café website concept with menu highlights, opening hours, location map, and catering inquiries.",
     highlights: ["Menu and hours at a glance", "Google Maps section", "Catering inquiry form"],
     mock: "cafe",
-  },
-  {
-    slug: "cleaning-concept",
-    category: "concepts",
-    title: "Brightpath Cleaning",
-    label: "Concept design · Fictional business",
-    summary:
-      "A quote-request website concept for a home cleaning service, with a guided form that collects the details needed to price a job.",
-    highlights: ["Guided quote request", "Service area and FAQs", "Automated confirmation email flow"],
-    mock: "cleaning",
   },
 ];

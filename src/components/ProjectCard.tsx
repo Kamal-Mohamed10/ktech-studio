@@ -1,5 +1,7 @@
+import Link from "next/link";
 import type { Project } from "@/lib/site";
 import { ProjectMock, ScreenshotMock } from "./ProjectMock";
+import { ButtonLink } from "./ui";
 
 export function ProjectCard({
   project,
@@ -34,6 +36,10 @@ export function ProjectCard({
         <p className="glass-dark label absolute left-4 top-4 rounded-full px-3 py-1.5 text-paper/80">
           {project.label}
         </p>
+        {project.demo && (
+          // Whole preview is clickable; the visible button below is the accessible link.
+          <Link href={project.demo} className="absolute inset-0" tabIndex={-1} aria-hidden="true" />
+        )}
       </div>
       <div className="mt-6 grid gap-3 sm:grid-cols-[auto_1fr] sm:gap-6">
         {index !== undefined && <span className="label pt-2 text-faint">(0{index + 1})</span>}
@@ -47,6 +53,11 @@ export function ProjectCard({
               </li>
             ))}
           </ul>
+          {project.demo && (
+            <ButtonLink href={project.demo} variant="secondary" className="mt-6">
+              View live demo<span className="sr-only">: {project.title}</span>
+            </ButtonLink>
+          )}
         </div>
       </div>
     </article>
