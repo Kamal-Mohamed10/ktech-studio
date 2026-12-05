@@ -45,8 +45,8 @@ export default function WorkPage() {
           <p className="label text-faint">A note on honesty</p>
           <p className="leading-relaxed text-paper/80">
             Items marked &ldquo;Fictional business&rdquo; are demonstrations created to show our approach — they
-            are not client projects. LeadFlow NYC is a product we developed independently, not commissioned work,
-            and the Zainoubia Café site is a website concept.
+            are not client projects. LeadFlow NYC is a product we developed independently, not commissioned
+            work.
           </p>
         </div>
       </Container>

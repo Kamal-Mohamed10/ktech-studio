@@ -229,8 +229,8 @@ export default function HomePage() {
           </div>
           <div className="grid gap-x-6 gap-y-16 md:grid-cols-2">
             {featured.map((p, i) => (
-              <div key={p.slug} className={i === 0 ? "md:col-span-2" : ""}>
-                <ProjectCard project={p} index={i} large={i === 0} />
+              <div key={p.slug} className="md:col-span-2">
+                <ProjectCard project={p} index={i} large />
               </div>
             ))}
           </div>
