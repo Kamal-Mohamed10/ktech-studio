@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { Icon } from "@/components/Icon";
 import { CtaBanner, PlanCard } from "@/components/sections";
 import { ButtonLink, CheckList, Container, PageHero, Section, SectionHeading } from "@/components/ui";
-import { carePlan, plans, pricingNote } from "@/lib/site";
+import { carePlan, photos, plans, pricingNote } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pricing — Website Packages from $350",
@@ -43,16 +42,25 @@ export default function PricingPage() {
     <>
       <PageHero
         eyebrow="Pricing"
-        title="Simple, transparent starting prices"
+        title={
+          <>
+            Simple, transparent <em>starting prices</em>
+          </>
+        }
         intro="Choose the package that fits where your business is today. Every project is scoped and confirmed in writing before work begins."
       />
 
-      <Section labelledBy="packages-heading" className="pt-16 sm:pt-20">
-        <Container>
+      <section aria-labelledby="packages-heading" className="relative py-20 sm:py-24">
+        {/* soft light behind the glass cards */}
+        <div
+          className="pointer-events-none absolute left-1/2 top-24 h-[28rem] w-[60rem] max-w-full -translate-x-1/2 rounded-full bg-paper/[0.06] blur-3xl"
+          aria-hidden="true"
+        />
+        <Container className="relative">
           <h2 id="packages-heading" className="sr-only">
             Website packages
           </h2>
-          <div className="grid gap-6 pt-3 lg:grid-cols-3">
+          <div className="grid gap-5 lg:grid-cols-3">
             {plans.map((plan) => (
               <PlanCard key={plan.id} plan={plan} />
             ))}
@@ -61,75 +69,80 @@ export default function PricingPage() {
           {/* Website Care */}
           <article
             aria-labelledby="plan-care"
-            className="surface reveal mt-6 grid gap-8 p-7 sm:p-9 lg:grid-cols-[1.2fr_1fr_auto] lg:items-center"
+            className="glass reveal mt-5 grid gap-10 rounded-[var(--radius-card)] p-7 sm:p-10 lg:grid-cols-[1.1fr_1fr_auto] lg:items-center"
           >
             <div>
-              <p className="eyebrow">Ongoing care</p>
-              <h3 id="plan-care" className="mt-3 text-2xl font-semibold">
-                {carePlan.name}
+              <p className="label text-faint">Ongoing care</p>
+              <h3 id="plan-care" className="mt-4 text-4xl">
+                Website <em>Care</em>
               </h3>
-              <p className="mt-2 text-ink-muted">{carePlan.blurb}</p>
-              <p className="mt-5 flex items-baseline gap-1.5">
-                <span className="text-xs font-medium uppercase tracking-wider text-ink-subtle">From</span>
-                <span className="font-display text-4xl font-semibold">{carePlan.price}</span>
-                <span className="text-ink-muted">{carePlan.cadence}</span>
+              <p className="mt-3 text-muted">{carePlan.blurb}</p>
+              <p className="mt-6 flex items-baseline gap-2">
+                <span className="label text-faint">From</span>
+                <span className="text-5xl tracking-[-0.05em]">{carePlan.price}</span>
+                <span className="text-muted">{carePlan.cadence}</span>
               </p>
             </div>
             <CheckList items={carePlan.features} />
-            <ButtonLink href="/contact?interest=care" variant="secondary" arrow>
+            <ButtonLink href="/contact?interest=care" variant="secondary">
               Ask about Website Care
             </ButtonLink>
           </article>
 
           {/* Pricing note */}
-          <div
-            role="note"
-            className="mt-8 flex gap-4 rounded-2xl border border-sky/20 bg-brand/10 p-5 sm:p-6"
-          >
-            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand/25 text-sky">
-              <Icon name="layers" className="h-4 w-4" />
-            </span>
-            <div>
-              <p className="font-semibold text-ink">About these prices</p>
-              <p className="mt-1 text-sm leading-relaxed text-ink-muted">{pricingNote}</p>
-            </div>
+          <div role="note" className="mt-10 grid gap-3 border-t border-line pt-8 sm:grid-cols-[12rem_1fr]">
+            <p className="label text-faint">About these prices</p>
+            <p className="max-w-3xl leading-relaxed text-muted">{pricingNote}</p>
           </div>
         </Container>
-      </Section>
+      </section>
 
-      <Section labelledBy="faq-heading" className="border-t border-sky/10 bg-navy-950/40">
-        <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+      <Section tone="light" labelledBy="faq-heading">
+        <Container className="grid gap-14 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
           <SectionHeading
             eyebrow="Questions"
-            title={<span id="faq-heading">Pricing FAQs</span>}
+            id="faq-heading"
+            title={
+              <>
+                Pricing <em>FAQs</em>
+              </>
+            }
             intro="Anything else you'd like to know? Just ask — we're happy to explain."
           />
-          <div className="divide-y divide-sky/10 border-y border-sky/10">
-            {faqs.map((f) => (
-              <details key={f.q} className="group py-1">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-lg py-5 font-display text-lg font-medium text-ink [&::-webkit-details-marker]:hidden">
-                  {f.q}
+          <div className="border-t border-line-dark">
+            {faqs.map((f, i) => (
+              <details key={f.q} className="group border-b border-line-dark">
+                <summary className="flex cursor-pointer list-none items-center gap-6 py-6 text-xl tracking-[-0.02em] sm:text-2xl [&::-webkit-details-marker]:hidden">
+                  <span className="label w-8 shrink-0 text-canvas/40">0{i + 1}</span>
+                  <span className="flex-1">{f.q}</span>
                   <span
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-sky/25 text-sky transition-transform duration-200 group-open:rotate-45"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-canvas/15 transition-transform duration-300 group-open:rotate-45"
                     aria-hidden="true"
                   >
-                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
                       <path d="M12 5v14M5 12h14" />
                     </svg>
                   </span>
                 </summary>
-                <p className="pb-6 pr-12 leading-relaxed text-ink-muted">{f.a}</p>
+                <p className="max-w-2xl pb-7 pl-14 leading-relaxed text-canvas/70">{f.a}</p>
               </details>
             ))}
           </div>
         </Container>
       </Section>
 
-      <CtaBanner
-        title="Get a clear quote for your project"
-        body="Tell us what you need and we'll confirm the right package — or a custom scope — with no obligation."
-        secondary={{ href: "/services", label: "Explore Services" }}
-      />
+      <div className="py-3">
+        <CtaBanner
+          title={
+            <>
+              Get a clear quote <em>for your project.</em>
+            </>
+          }
+          body="Tell us what you need and we'll confirm the right package — or a custom scope — with no obligation."
+          secondary={{ href: "/services", label: "Explore Services" }}
+          photo={photos.archStack}
+        />
+      </div>
     </>
   );
 }

@@ -1,96 +1,140 @@
 import Link from "next/link";
-import { processSteps, services, type Plan } from "@/lib/site";
-import { Icon, IconTile } from "./Icon";
-import { ButtonLink, CheckList, Container } from "./ui";
+import { photos, processSteps, services, type Photo as PhotoType, type Plan } from "@/lib/site";
+import { Icon } from "./Icon";
+import { ButtonLink, CheckList, Photo } from "./ui";
 
 /* ---------------------------------------------------------------- CTA */
 
 export function CtaBanner({
-  title = "Ready to build something that works for your business?",
+  title = (
+    <>
+      Ready to build something <em>worth visiting?</em>
+    </>
+  ),
   body = "Tell us what you need. We'll reply with honest recommendations and a clear quote — no pressure and no obligation.",
   primary = { href: "/contact", label: "Start a Project" },
   secondary = { href: "/pricing", label: "See Pricing" },
+  photo = photos.studio,
 }: {
-  title?: string;
+  title?: React.ReactNode;
   body?: string;
   primary?: { href: string; label: string };
   secondary?: { href: string; label: string } | null;
+  photo?: PhotoType;
 }) {
   return (
-    <section aria-labelledby="cta-heading" className="py-20 sm:py-24">
-      <Container>
-        <div className="reveal relative overflow-hidden rounded-[2rem] border border-sky/20 bg-gradient-to-br from-brand/30 via-navy-800 to-navy-900 px-6 py-14 text-center sm:px-12 sm:py-16">
-          <div
-            className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-sky/20 blur-3xl"
-            aria-hidden="true"
-          />
-          <div className="relative mx-auto max-w-2xl">
-            <h2 id="cta-heading" className="text-3xl font-semibold leading-tight sm:text-4xl">
-              {title}
-            </h2>
-            <p className="mt-4 text-lg text-ink-muted">{body}</p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <ButtonLink href={primary.href} size="lg" arrow>
+    <section aria-labelledby="cta-heading" className="px-3 py-3 sm:px-6 lg:px-10">
+      <div className="relative mx-auto max-w-[84rem] overflow-hidden rounded-[2rem]">
+        <Photo photo={photo} className="absolute inset-0" sizes="100vw" />
+        <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/60 to-canvas/10" aria-hidden="true" />
+        <div className="relative grid gap-10 px-6 pb-8 pt-40 sm:px-12 sm:pb-12 sm:pt-56 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <h2 id="cta-heading" className="reveal text-5xl leading-[0.98] sm:text-6xl lg:text-7xl">
+            {title}
+          </h2>
+          <div className="reveal glass-dark rounded-3xl p-6 sm:p-8">
+            <p className="leading-relaxed text-paper/80">{body}</p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+              <ButtonLink href={primary.href} size="lg">
                 {primary.label}
               </ButtonLink>
               {secondary && (
-                <ButtonLink href={secondary.href} size="lg" variant="secondary">
+                <ButtonLink href={secondary.href} size="lg" variant="secondary" arrow={false}>
                   {secondary.label}
                 </ButtonLink>
               )}
             </div>
           </div>
         </div>
-      </Container>
+      </div>
     </section>
+  );
+}
+
+/* ------------------------------------------------------------ Marquee */
+
+export function Marquee({ items }: { items: string[] }) {
+  const row = (hidden: boolean) => (
+    <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
+      {items.map((item) => (
+        <li key={item} className="flex items-center">
+          <span className="px-6 text-5xl tracking-[-0.04em] sm:px-10 sm:text-7xl">{item}</span>
+          <span className="font-serif text-4xl italic text-faint sm:text-6xl" aria-hidden="true">
+            ✳
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <div className="overflow-hidden border-y border-line py-8 sm:py-10">
+      <div className="animate-marquee flex w-max">
+        {row(false)}
+        {row(true)}
+      </div>
+    </div>
   );
 }
 
 /* ----------------------------------------------------------- Services */
 
-export function ServiceCards({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
+/** Large editorial rows — one per service — each with its own photograph. */
+export function ServiceRows({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
   const H = headingLevel;
   return (
-    <div className="grid gap-5 md:grid-cols-3">
-      {services.map((s) => (
-        <article key={s.id} className="surface surface-hover reveal flex flex-col p-7">
-          <IconTile name={s.icon} />
-          <H className="mt-6 text-xl font-semibold">{s.title}</H>
-          <p className="mt-3 leading-relaxed text-ink-muted">{s.summary}</p>
-          <CheckList items={s.items} className="mt-6 text-sm" />
-          <div className="mt-auto pt-7">
-            <Link
-              href={`/services#${s.id}`}
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-sky hover:text-ink"
-            >
-              Learn more<span className="sr-only"> about {s.title}</span>
-              <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          </div>
-        </article>
+    <ul className="border-t border-line">
+      {services.map((s, i) => (
+        <li key={s.id} className="reveal border-b border-line">
+          <Link
+            href={`/services#${s.id}`}
+            className="group grid gap-6 py-10 sm:py-12 md:grid-cols-[4rem_1fr_15rem] md:items-center md:gap-8 lg:grid-cols-[6rem_1fr_19rem] lg:gap-12"
+          >
+            <span className="label text-faint">(0{i + 1})</span>
+            <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-12">
+              <H className="text-4xl leading-none tracking-[-0.04em] transition-transform duration-500 group-hover:translate-x-2 sm:text-5xl">
+                {s.title.split(" ").slice(0, -1).join(" ")} <em>{s.title.split(" ").slice(-1)}</em>
+              </H>
+              <p className="max-w-md leading-relaxed text-muted">{s.summary}</p>
+            </div>
+            <div className="relative">
+              <Photo
+                photo={s.photo}
+                className="aspect-[4/3] rounded-2xl"
+                imgClassName="photo-hover"
+                sizes="(min-width: 1024px) 19rem, (min-width: 768px) 15rem, 100vw"
+              />
+              <span className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-paper text-canvas transition-transform duration-500 group-hover:-rotate-45">
+                <Icon name="arrow" className="h-4 w-4" strokeWidth={2} />
+                <span className="sr-only">Learn more about {s.title}</span>
+              </span>
+            </div>
+          </Link>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
 /* ------------------------------------------------------------ Process */
 
-export function ProcessSteps() {
+export function ProcessSteps({ tone = "dark" }: { tone?: "dark" | "light" }) {
   return (
-    <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <ol className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-current/10 bg-current/10 sm:grid-cols-2 lg:grid-cols-4">
       {processSteps.map((step, i) => (
-        <li key={step.title} className="surface reveal relative p-7">
-          <div className="flex items-center justify-between">
-            <IconTile name={step.icon} />
-            <span className="font-display text-sm font-semibold text-ink-subtle" aria-hidden="true">
+        <li
+          key={step.title}
+          className={`reveal flex min-h-[19rem] flex-col p-7 sm:p-8 ${tone === "light" ? "bg-paper" : "bg-canvas"}`}
+        >
+          <div className="flex items-start justify-between">
+            <span className="font-serif text-6xl italic leading-none opacity-90" aria-hidden="true">
               0{i + 1}
             </span>
+            <Icon name={step.icon} className="h-5 w-5 opacity-50" />
           </div>
-          <h3 className="mt-6 text-xl font-semibold">
+          <h3 className="mt-auto pt-10 text-2xl tracking-[-0.03em]">
             <span className="sr-only">Step {i + 1}: </span>
             {step.title}
           </h3>
-          <p className="mt-3 text-sm leading-relaxed text-ink-muted">{step.body}</p>
+          <p className="mt-3 text-sm leading-relaxed opacity-65">{step.body}</p>
         </li>
       ))}
     </ol>
@@ -100,35 +144,34 @@ export function ProcessSteps() {
 /* ------------------------------------------------------------ Pricing */
 
 export function PlanCard({ plan }: { plan: Plan }) {
+  const featured = plan.featured;
   return (
     <article
-      className={`reveal relative flex flex-col rounded-[var(--radius-card)] p-7 ${
-        plan.featured
-          ? "border border-sky/50 bg-gradient-to-b from-brand/25 to-navy-800 shadow-[0_30px_60px_-30px_rgb(37_99_235/0.7)]"
-          : "surface"
+      className={`reveal relative flex flex-col rounded-[var(--radius-card)] p-7 sm:p-8 ${
+        featured ? "bg-paper text-canvas [color-scheme:light]" : "glass"
       }`}
       aria-labelledby={`plan-${plan.id}`}
     >
-      {plan.featured && (
-        <p className="absolute -top-3 left-7 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
-          Most popular
-        </p>
-      )}
-      <h3 id={`plan-${plan.id}`} className="text-lg font-semibold">
-        {plan.name}
-      </h3>
-      <p className="mt-2 text-sm text-ink-muted">{plan.blurb}</p>
-      <p className="mt-6 flex items-baseline gap-1.5">
-        <span className="text-xs font-medium uppercase tracking-wider text-ink-subtle">From</span>
-        <span className="font-display text-4xl font-semibold text-ink">{plan.price}</span>
-        {plan.cadence && <span className="text-ink-muted">{plan.cadence}</span>}
+      <div className="flex items-center justify-between">
+        <h3 id={`plan-${plan.id}`} className="text-xl tracking-[-0.03em]">
+          {plan.name.replace("KTech ", "")}
+        </h3>
+        {featured && (
+          <p className="label rounded-full border border-canvas/20 px-3 py-1.5">Most popular</p>
+        )}
+      </div>
+      <p className="mt-2 text-sm opacity-65">{plan.blurb}</p>
+      <p className="mt-10 flex items-baseline gap-2">
+        <span className="label opacity-60">From</span>
+        <span className="text-6xl tracking-[-0.05em]">{plan.price}</span>
+        {plan.cadence && <span className="opacity-60">{plan.cadence}</span>}
       </p>
-      <CheckList items={plan.features} className="mt-6 text-sm" />
-      <div className="mt-auto pt-8">
+      <CheckList items={plan.features} className="mt-8 text-sm" />
+      <div className="mt-auto pt-9">
         <ButtonLink
           href={`/contact?interest=${plan.id === "growth" ? "growth-package" : plan.id}`}
-          variant={plan.featured ? "primary" : "secondary"}
-          className="w-full"
+          variant={featured ? "dark" : "primary"}
+          className="w-full justify-between"
         >
           Choose {plan.name.replace("KTech ", "")}
           <span className="sr-only"> package</span>

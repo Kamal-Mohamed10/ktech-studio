@@ -21,6 +21,35 @@ export const site = {
       : "http://localhost:3000"),
 } as const;
 
+/**
+ * Photography from Unsplash (free under the Unsplash License — no attribution
+ * required). Swap any of these for your own photos: put the file in /public
+ * and use a path like "/photos/studio.jpg".
+ */
+const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=2000&q=80`;
+
+export type Photo = { src: string; alt: string };
+
+export const photos = {
+  heroHands: { src: unsplash("photo-1541560052-5e137f229371"), alt: "Hands working on a laptop in a dim studio" },
+  studio: { src: unsplash("photo-1731702981380-393af035dfd2"), alt: "A working studio filled with supplies and desks" },
+  typewriter: { src: unsplash("photo-1731702981357-dbbe3ab354a8"), alt: "A vintage typewriter and papers on a desk" },
+  lamp: { src: unsplash("photo-1781690643160-73d0743dfbde"), alt: "A desk lamp lighting a notebook and pen" },
+  deskClutter: { src: unsplash("photo-1780479764372-903555fd172a"), alt: "A desk with stationery and tools" },
+  sketch: { src: unsplash("photo-1581464668854-0da56c32393c"), alt: "Sketching website wireframes in a notebook" },
+  typing: { src: unsplash("photo-1486312338219-ce68d2c6f44d"), alt: "Typing on a laptop" },
+  phone: { src: unsplash("photo-1773332611514-238856b76198"), alt: "Using a smartphone over a notebook" },
+  archCurve: { src: unsplash("photo-1527576539890-dfa815648363"), alt: "Curved architectural facade against the sky" },
+  archStack: { src: unsplash("photo-1569525987258-6aa03a5e4926"), alt: "Stacked geometric building facade" },
+  archLines: { src: unsplash("photo-1565371557106-c2abcc6fb36a"), alt: "Curved concrete building lines" },
+  shopCounter: { src: unsplash("photo-1556740758-90de374c12ad"), alt: "A small shop owner helping a customer at the counter" },
+  coffeeBar: { src: unsplash("photo-1508766917616-d22f3f1eea14"), alt: "A busy independent coffee bar" },
+  maker: { src: unsplash("photo-1773146916231-e6aeae932080"), alt: "A business owner working at her craft desk" },
+  barber: { src: unsplash("photo-1585747860715-2ba37e788b70"), alt: "Barbershop interior with leather chairs" },
+  cafe: { src: unsplash("photo-1511081692775-05d0f180a065"), alt: "Café interior with hanging bulbs" },
+  cleaning: { src: unsplash("photo-1758273238415-01ec03d9ef27"), alt: "Mopping a bright, modern living room" },
+} satisfies Record<string, Photo>;
+
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
@@ -51,6 +80,7 @@ export const services = [
   {
     id: "websites",
     icon: "browser" as IconName,
+    photo: photos.typing,
     title: "Website Development",
     summary:
       "Professional, mobile-friendly websites that explain what you do and make it easy for customers to reach you.",
@@ -66,6 +96,7 @@ export const services = [
   {
     id: "automation",
     icon: "spark" as IconName,
+    photo: photos.phone,
     title: "AI & Automation",
     summary:
       "Practical tools that capture leads, respond to inquiries, and take repetitive tasks off your plate.",
@@ -81,6 +112,7 @@ export const services = [
   {
     id: "growth",
     icon: "growth" as IconName,
+    photo: photos.shopCounter,
     title: "Digital Growth & Support",
     summary:
       "Ongoing help so your online presence stays accurate, findable, and working properly.",

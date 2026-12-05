@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Icon } from "@/components/Icon";
 import { ProjectCard } from "@/components/ProjectCard";
 import { CtaBanner } from "@/components/sections";
 import { Container, PageHero } from "@/components/ui";
-import { projects, workCategories } from "@/lib/site";
+import { photos, projects, workCategories } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Our Work — Websites, Products & Concept Designs",
@@ -17,17 +16,22 @@ export default function WorkPage() {
     <>
       <PageHero
         eyebrow="Our Work"
-        title="What we build, clearly labeled"
+        title={
+          <>
+            What we build, <em>clearly labeled.</em>
+          </>
+        }
         intro="Browse our studio projects, independently developed products, and concept designs. Every item is labeled so you know exactly what it is."
       >
         <nav aria-label="Work categories">
           <ul className="flex flex-wrap gap-2">
-            {workCategories.map((c) => (
+            {workCategories.map((c, i) => (
               <li key={c.id}>
                 <a
                   href={`#${c.id}`}
-                  className="inline-flex rounded-full border border-sky/25 bg-white/[0.03] px-4 py-2 text-sm font-medium text-ink-muted transition-colors hover:border-sky/60 hover:text-ink"
+                  className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors hover:border-paper/50 hover:text-paper"
                 >
+                  <span className="label text-faint">0{i + 1}</span>
                   {c.label}
                 </a>
               </li>
@@ -36,41 +40,44 @@ export default function WorkPage() {
         </nav>
       </PageHero>
 
-      <Container className="pt-12">
-        <div role="note" className="flex gap-3 rounded-2xl border border-warning/25 bg-warning/[0.06] p-5 text-sm leading-relaxed text-ink-muted">
-          <Icon name="layers" className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
-          <p>
-            <strong className="font-semibold text-ink">A note on honesty:</strong> concept designs are
-            demonstrations created for fictional businesses to show our approach — they are not client
-            projects. Lead Flow is a product prototype we developed independently, not commissioned work.
+      <Container className="pt-14">
+        <div role="note" className="glass grid gap-3 rounded-2xl p-6 sm:grid-cols-[10rem_1fr] sm:p-7">
+          <p className="label text-faint">A note on honesty</p>
+          <p className="leading-relaxed text-paper/80">
+            Concept designs are demonstrations created for fictional businesses to show our approach — they are
+            not client projects. Lead Flow is a product prototype we developed independently, not commissioned
+            work.
           </p>
         </div>
       </Container>
 
-      {workCategories.map((cat) => {
+      {workCategories.map((cat, ci) => {
         const items = projects.filter((p) => p.category === cat.id);
         return (
           <section
             key={cat.id}
             id={cat.id}
             aria-labelledby={`${cat.id}-heading`}
-            className="scroll-mt-24 py-14 sm:py-16"
+            className="scroll-mt-24 py-16 sm:py-24"
           >
             <Container>
-              <div className="reveal flex flex-col gap-2 border-b border-sky/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
+              <div className="reveal flex flex-col gap-4 border-b border-line pb-8 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <h2 id={`${cat.id}-heading`} className="text-2xl font-semibold sm:text-3xl">
+                  <p className="label text-faint">({String(ci + 1).padStart(2, "0")})</p>
+                  <h2 id={`${cat.id}-heading`} className="mt-4 text-4xl sm:text-5xl">
                     {cat.label}
                   </h2>
-                  <p className="mt-2 text-ink-muted">{cat.description}</p>
+                  <p className="mt-3 text-muted">{cat.description}</p>
                 </div>
-                <p className="text-sm text-ink-subtle">
+                <p className="label text-faint">
                   {items.length} {items.length === 1 ? "item" : "items"}
                 </p>
               </div>
-              <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {items.map((p) => (
-                  <ProjectCard key={p.slug} project={p} />
+              <div className="mt-12 grid gap-x-6 gap-y-16 md:grid-cols-2">
+                {items.map((p, i) => (
+                  <div key={p.slug} className={items.length === 1 ? "md:col-span-2" : ""}>
+                    <ProjectCard project={p} index={i} large={items.length === 1} />
+                  </div>
                 ))}
               </div>
             </Container>
@@ -78,11 +85,17 @@ export default function WorkPage() {
         );
       })}
 
-      <CtaBanner
-        title="Your business could be our next project."
-        body="We're taking on new small-business projects now. Tell us what you have in mind."
-        secondary={{ href: "/pricing", label: "See Pricing" }}
-      />
+      <div className="py-3">
+        <CtaBanner
+          title={
+            <>
+              Your business could be <em>our next project.</em>
+            </>
+          }
+          body="We're taking on new small-business projects now. Tell us what you have in mind."
+          photo={photos.coffeeBar}
+        />
+      </div>
     </>
   );
 }

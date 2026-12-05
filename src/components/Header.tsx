@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navLinks } from "@/lib/site";
+import { navLinks, site } from "@/lib/site";
+import { Icon } from "./Icon";
 import { Logo } from "./Logo";
-import { ButtonLink } from "./ui";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -26,13 +26,13 @@ export function Header() {
   }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // While open: lock page scroll, close on Escape, keep focus inside the panel.
+  // While open: lock page scroll, close on Escape, keep focus inside the menu.
   useEffect(() => {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
@@ -46,10 +46,9 @@ export function Header() {
         return;
       }
       if (e.key !== "Tab" || !panelRef.current) return;
-      const focusables = [
-        toggleRef.current,
-        ...panelRef.current.querySelectorAll<HTMLElement>("a"),
-      ].filter(Boolean) as HTMLElement[];
+      const focusables = [toggleRef.current, ...panelRef.current.querySelectorAll<HTMLElement>("a")].filter(
+        Boolean,
+      ) as HTMLElement[];
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
       if (e.shiftKey && document.activeElement === first) {
@@ -78,111 +77,127 @@ export function Header() {
   const close = () => setOpen(false);
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
-        scrolled || open
-          ? "border-b border-sky/10 bg-navy-900/85 backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent"
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-50">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-paper focus:px-4 focus:py-2 focus:text-canvas"
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-18 sm:px-8">
-        <Logo onClick={close} />
 
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {navLinks.map((link) => {
-              const active = isActive(pathname, link.href);
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                      active ? "bg-white/[0.07] text-ink" : "text-ink-muted hover:text-ink"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <div className="hidden lg:block">
-          <ButtonLink href="/contact">Start a Project</ButtonLink>
-        </div>
-
-        <button
-          ref={toggleRef}
-          type="button"
-          className="relative -mr-2 inline-flex h-11 w-11 items-center justify-center rounded-xl text-ink hover:bg-white/[0.06] lg:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((v) => !v)}
+      <div className="mx-auto max-w-[84rem] px-3 pt-3 sm:px-6 sm:pt-4 lg:px-10">
+        <div
+          className={`relative z-10 flex h-14 items-center justify-between rounded-full pl-5 pr-2 transition-all duration-500 sm:h-16 sm:pl-6 ${
+            scrolled || open
+              ? "glass-dark shadow-[0_20px_50px_-20px_rgb(0_0_0/0.8)]"
+              : "border border-transparent"
+          }`}
         >
-          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-          <span aria-hidden="true" className="relative block h-4 w-5">
-            <span
-              className={`absolute left-0 top-0 h-0.5 w-5 rounded bg-current transition-transform duration-200 ${
-                open ? "translate-y-[7px] rotate-45" : ""
-              }`}
-            />
-            <span
-              className={`absolute left-0 top-[7px] h-0.5 w-5 rounded bg-current transition-opacity duration-200 ${
-                open ? "opacity-0" : ""
-              }`}
-            />
-            <span
-              className={`absolute left-0 top-[14px] h-0.5 w-5 rounded bg-current transition-transform duration-200 ${
-                open ? "-translate-y-[7px] -rotate-45" : ""
-              }`}
-            />
-          </span>
-        </button>
+          <Logo onClick={close} />
+
+          <nav aria-label="Main" className="hidden lg:block">
+            <ul className="flex items-center gap-1">
+              {navLinks.map((link) => {
+                const active = isActive(pathname, link.href);
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={active ? "page" : undefined}
+                      className={`relative rounded-full px-4 py-2 text-[13.5px] transition-colors ${
+                        active ? "text-paper" : "text-muted hover:text-paper"
+                      }`}
+                    >
+                      {link.label}
+                      {active && (
+                        <span
+                          className="absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-paper"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <Link
+            href="/contact"
+            className="group hidden h-11 items-center gap-3 rounded-full bg-paper pl-5 pr-1.5 text-sm font-medium text-canvas transition-colors hover:bg-white lg:inline-flex"
+          >
+            Start a Project
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-canvas text-paper transition-transform duration-300 group-hover:-rotate-45">
+              <Icon name="arrow" className="h-3.5 w-3.5" strokeWidth={2} />
+            </span>
+          </Link>
+
+          <button
+            ref={toggleRef}
+            type="button"
+            className="inline-flex h-11 items-center gap-2.5 rounded-full px-4 text-sm font-medium text-paper hover:bg-paper/[0.06] lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span aria-hidden="true">{open ? "Close" : "Menu"}</span>
+            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+            <span aria-hidden="true" className="relative block h-2.5 w-5">
+              <span
+                className={`absolute left-0 top-0 h-px w-5 bg-current transition-transform duration-300 ${
+                  open ? "translate-y-[5px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`absolute bottom-0 left-0 h-px w-5 bg-current transition-transform duration-300 ${
+                  open ? "-translate-y-[4px] -rotate-45" : ""
+                }`}
+              />
+            </span>
+          </button>
+        </div>
       </div>
 
       <div
         id="mobile-menu"
         ref={panelRef}
         hidden={!open}
-        className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-sky/10 bg-navy-900 lg:hidden"
+        className="fixed inset-0 overflow-y-auto bg-canvas/95 backdrop-blur-2xl lg:hidden"
       >
-        <nav aria-label="Mobile" className="px-5 pb-10 pt-4 sm:px-8">
-          <ul className="space-y-1">
-            {navLinks.map((link) => {
+        <nav aria-label="Mobile" className="flex min-h-full flex-col px-6 pb-10 pt-28">
+          <ul className="border-t border-line">
+            {navLinks.map((link, i) => {
               const active = isActive(pathname, link.href);
               return (
-                <li key={link.href}>
+                <li key={link.href} className="border-b border-line">
                   <Link
                     href={link.href}
                     onClick={close}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center justify-between rounded-xl px-4 py-3.5 font-display text-lg font-medium ${
-                      active ? "bg-white/[0.06] text-ink" : "text-ink-muted hover:bg-white/[0.04] hover:text-ink"
+                    className={`flex items-baseline justify-between py-4 text-4xl tracking-[-0.03em] ${
+                      active ? "text-paper" : "text-muted hover:text-paper"
                     }`}
                   >
-                    {link.label}
-                    {active && <span className="h-1.5 w-1.5 rounded-full bg-sky" aria-hidden="true" />}
+                    <span className={active ? "font-serif italic" : ""}>{link.label}</span>
+                    <span className="label text-faint" aria-hidden="true">
+                      0{i + 1}
+                    </span>
                   </Link>
                 </li>
               );
             })}
           </ul>
-          <div className="mt-6 px-1">
+          <div className="mt-auto pt-10">
             <Link
               href="/contact"
               onClick={close}
-              className="flex w-full items-center justify-center rounded-full bg-brand px-6 py-3.5 font-semibold text-white hover:bg-brand-strong"
+              className="flex h-14 w-full items-center justify-center rounded-full bg-paper font-medium text-canvas"
             >
               Start a Project
             </Link>
+            <a href={`mailto:${site.email}`} className="mt-5 block text-center text-sm text-muted">
+              {site.email}
+            </a>
           </div>
         </nav>
       </div>

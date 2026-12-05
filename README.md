@@ -86,6 +86,8 @@ src/
 
 ## Design system
 
-- Colors: dark navy `#0B1730`, electric blue `#2563EB`, light blue `#60A5FA`, light text `#EAF1FF`. Defined as Tailwind theme tokens (`navy-900`, `brand`, `sky`, `ink`) in `globals.css`.
-- Type: Sora for headings, Plus Jakarta Sans for body text (self-hosted via `next/font`).
-- Motion is subtle and switched off for visitors who prefer reduced motion. Scroll reveals use CSS scroll-driven animations, so content is always visible in browsers without support.
+- **Palette:** strictly black and white. Off-black `#0A0A0A` (`canvas`), off-white `#F3F2EE` (`paper`) and greys (`muted`, `faint`), defined as Tailwind theme tokens in `globals.css`. Sections alternate between dark and light.
+- **Type:** Geist for headings and body, Instrument Serif italic for editorial accents (any `<em>` inside a heading), and Geist Mono for small labels. All are self-hosted via `next/font`.
+- **Texture:** a fine film-grain overlay, frosted-glass panels (`.glass`, `.glass-dark`), and black-and-white photography (`.photo`).
+- **Photography:** from [Unsplash](https://unsplash.com/license) (free to use, no attribution required), listed in `photos` in `src/lib/site.ts`. To use your own, put images in `public/photos/` and change the `src` values to paths like `/photos/studio.jpg`. Portfolio mockups use these photos inside CSS-drawn browser and phone frames.
+- **Motion** is subtle and switched off for visitors who prefer reduced motion. Scroll reveals use CSS scroll-driven animations, so content is always visible in browsers without support.

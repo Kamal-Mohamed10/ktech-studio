@@ -50,25 +50,25 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="flex items-baseline justify-between text-sm font-medium text-ink">
+      <label htmlFor={id} className="flex items-baseline justify-between text-sm text-paper">
         <span>
           {label}
           {!optional && (
-            <span className="text-sky" aria-hidden="true">
+            <span className="text-paper" aria-hidden="true">
               {" "}
               *
             </span>
           )}
         </span>
         {optional && (
-          <span className="text-xs font-normal text-ink-subtle">
+          <span className="text-xs font-normal text-faint">
             <span className="sr-only"> (</span>Optional<span className="sr-only">)</span>
           </span>
         )}
       </label>
       <div className="mt-2">{children}</div>
       {hint && !error && (
-        <p id={`${id}-hint`} className="mt-1.5 text-xs text-ink-subtle">
+        <p id={`${id}-hint`} className="mt-1.5 text-xs text-faint">
           {hint}
         </p>
       )}
@@ -154,18 +154,18 @@ export function ContactForm() {
         ref={statusRef}
         tabIndex={-1}
         role="status"
-        className="surface flex flex-col items-center px-6 py-14 text-center focus:outline-none sm:px-10"
+        className="glass flex flex-col items-center rounded-[var(--radius-card)] px-6 py-16 text-center focus:outline-none sm:px-10"
       >
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-success/15 text-success">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-paper text-canvas">
           <Icon name="check" className="h-7 w-7" strokeWidth={2.5} />
         </span>
-        <h2 className="mt-6 text-2xl font-semibold">
+        <h2 className="mt-8 text-3xl sm:text-4xl">
           Thank you{state.name ? `, ${state.name}` : ""} — your message has been sent.
         </h2>
-        <p className="mt-3 max-w-md text-ink-muted">
+        <p className="mt-3 max-w-md text-muted">
           We&apos;ve received your inquiry and will reply to the email address you provided. If it&apos;s
           urgent, you can also reach us at{" "}
-          <a className="text-sky underline-offset-4 hover:underline" href={`mailto:${site.email}`}>
+          <a className="text-paper underline-offset-4 hover:underline" href={`mailto:${site.email}`}>
             {site.email}
           </a>
           .
@@ -184,35 +184,35 @@ export function ContactForm() {
       onSubmit={onSubmit}
       noValidate
       aria-describedby="form-required-note"
-      className="surface p-6 sm:p-9"
+      className="glass rounded-[var(--radius-card)] p-6 sm:p-10"
     >
       {fallback && (
         <div
           ref={statusRef}
           tabIndex={-1}
           role="alert"
-          className="mb-8 rounded-2xl border border-warning/35 bg-warning/[0.08] p-5 focus:outline-none"
+          className="mb-8 rounded-2xl border border-paper/25 bg-paper/[0.06] p-5 focus:outline-none"
         >
-          <p className="font-semibold text-ink">
+          <p className="font-medium text-paper">
             {state.status === "not_configured"
               ? "Your message has not been sent — online submissions aren't connected yet."
               : "Sorry — something went wrong and your message was not sent."}
           </p>
-          <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+          <p className="mt-2 text-sm leading-relaxed text-muted">
             Please email us directly instead. The button below opens your email app with everything
             you&apos;ve written already filled in.
           </p>
           <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href={mailtoFor(values)}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-strong"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-paper px-5 py-2.5 text-sm font-medium text-canvas hover:bg-white"
             >
               <Icon name="mail" className="h-4 w-4" />
               Email your inquiry
             </a>
-            <span className="text-sm text-ink-muted">
+            <span className="text-sm text-muted">
               or write to{" "}
-              <a href={`mailto:${site.email}`} className="break-all text-sky hover:underline">
+              <a href={`mailto:${site.email}`} className="block text-paper hover:underline sm:inline">
                 {site.email}
               </a>
             </span>
@@ -220,8 +220,8 @@ export function ContactForm() {
         </div>
       )}
 
-      <p id="form-required-note" className="mb-6 text-sm text-ink-subtle">
-        Fields marked <span className="text-sky">*</span> are required.
+      <p id="form-required-note" className="mb-6 text-sm text-faint">
+        Fields marked <span className="text-paper">*</span> are required.
       </p>
 
       {/* Honeypot for bots — hidden from people and assistive technology. */}
@@ -327,7 +327,7 @@ export function ContactForm() {
               </select>
               <svg
                 viewBox="0 0 20 20"
-                className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+                className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
@@ -370,18 +370,18 @@ export function ContactForm() {
       </div>
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs leading-relaxed text-ink-subtle sm:max-w-xs">
+        <p className="text-xs leading-relaxed text-faint sm:max-w-xs">
           We only use your details to reply to this inquiry. No spam, ever.
         </p>
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold text-white shadow-[0_10px_30px_-10px_rgb(37_99_235/0.8)] transition-colors hover:bg-brand-strong disabled:cursor-wait disabled:opacity-70"
+          className="group inline-flex h-13 items-center justify-center gap-3 rounded-full bg-paper pl-6 pr-2 font-medium text-canvas transition-colors hover:bg-white disabled:cursor-wait disabled:opacity-70"
         >
           {pending ? (
             <>
               <span
-                className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+                className="h-4 w-4 animate-spin rounded-full border-2 border-canvas/30 border-t-canvas"
                 aria-hidden="true"
               />
               Sending…
@@ -389,7 +389,9 @@ export function ContactForm() {
           ) : (
             <>
               Send Inquiry
-              <Icon name="arrow" className="h-4 w-4" />
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-canvas text-paper transition-transform duration-300 group-hover:-rotate-45">
+                <Icon name="arrow" className="h-3.5 w-3.5" strokeWidth={2} />
+              </span>
             </>
           )}
         </button>

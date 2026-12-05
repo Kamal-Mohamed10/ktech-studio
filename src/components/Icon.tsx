@@ -116,7 +116,7 @@ export function Icon({
 export function IconTile({ name, className = "" }: { name: IconName; className?: string }) {
   return (
     <span
-      className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky/20 bg-gradient-to-b from-brand/25 to-brand/5 text-sky ${className}`}
+      className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-current/15 ${className}`}
     >
       <Icon name={name} className="h-5 w-5" />
     </span>

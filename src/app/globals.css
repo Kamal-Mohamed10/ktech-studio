@@ -1,29 +1,24 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   KTech Studio design tokens
+   KTech Studio — monochrome design tokens
    ------------------------------------------------------------------ */
 @theme {
-  --color-navy-950: #060E20;
-  --color-navy-900: #0B1730; /* brand dark navy */
-  --color-navy-800: #112142;
-  --color-navy-700: #1A2D55;
-  --color-navy-600: #2A3F6B;
+  --color-canvas: #0A0A0A; /* page background */
+  --color-panel: #131313; /* raised surfaces */
+  --color-panel-2: #1B1B1B;
+  --color-paper: #F3F2EE; /* off-white: text on dark, background on light */
+  --color-muted: #A3A3A0;
+  --color-faint: #6F6F6C;
+  --color-line: rgb(243 242 238 / 0.12);
+  --color-line-dark: rgb(10 10 10 / 0.14);
 
-  --color-brand: #2563EB; /* electric blue */
-  --color-brand-strong: #1D4ED8;
-  --color-sky: #60A5FA; /* light blue */
+  --color-success: #E7E7E2;
+  --color-danger: #FF8A80;
 
-  --color-ink: #EAF1FF; /* light text */
-  --color-ink-muted: #A9B8D6;
-  --color-ink-subtle: #7385A8;
-
-  --color-success: #34D399;
-  --color-danger: #F87171;
-  --color-warning: #FBBF24;
-
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sora), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
   --radius-card: 1.25rem;
 }
@@ -36,11 +31,12 @@
   }
 
   body {
-    @apply bg-navy-900 text-ink font-sans antialiased;
+    @apply bg-canvas text-paper font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
   }
 
   h1, h2, h3, h4 {
-    @apply font-display tracking-tight text-ink;
+    @apply font-sans font-medium tracking-[-0.035em];
     text-wrap: balance;
   }
 
@@ -48,106 +44,125 @@
     text-wrap: pretty;
   }
 
+  /* Editorial accent: <em> in headings becomes a serif italic */
+  h1 em, h2 em, h3 em, .accent {
+    @apply font-serif font-normal italic tracking-[-0.01em];
+  }
+
   ::selection {
-    background: rgb(37 99 235 / 0.55);
-    color: #fff;
+    background: #F3F2EE;
+    color: #0A0A0A;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-sky);
+    outline: 2px solid currentColor;
     outline-offset: 3px;
     border-radius: 6px;
   }
 }
 
 @layer components {
-  /* Card surface: subtle glass on navy */
-  .surface {
-    background: linear-gradient(180deg, rgb(17 33 66 / 0.72), rgb(11 23 48 / 0.72));
-    border: 1px solid rgb(96 165 250 / 0.12);
-    border-radius: var(--radius-card);
+  /* Frosted glass panel */
+  .glass {
+    background: rgb(243 242 238 / 0.045);
+    border: 1px solid rgb(243 242 238 / 0.12);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    backdrop-filter: blur(18px) saturate(130%);
   }
 
-  .surface-hover {
-    transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
-  }
-  .surface-hover:hover {
-    border-color: rgb(96 165 250 / 0.35);
-    transform: translateY(-2px);
-    box-shadow: 0 20px 40px -24px rgb(37 99 235 / 0.55);
+  .glass-dark {
+    background: rgb(10 10 10 / 0.72);
+    border: 1px solid rgb(243 242 238 / 0.14);
+    -webkit-backdrop-filter: blur(20px) saturate(120%);
+    backdrop-filter: blur(20px) saturate(120%);
   }
 
-  .text-gradient {
-    background: linear-gradient(100deg, #EAF1FF 10%, #60A5FA 60%, #2563EB 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  /* Small monospace label, e.g. (01) — Services */
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.16em];
   }
 
-  .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-sky;
+  /* Black & white photography treatment */
+  .photo {
+    filter: grayscale(1) contrast(1.08) brightness(0.92);
+    transition: filter 700ms ease, transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .group:hover .photo-hover {
+    transform: scale(1.035);
   }
 
-  /* Faint grid used behind heroes */
-  .bg-grid {
-    background-image:
-      linear-gradient(rgb(96 165 250 / 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(96 165 250 / 0.07) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+  /* Underline that draws in on hover */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 350ms ease;
   }
-
-  .glow {
-    background:
-      radial-gradient(40rem 24rem at 15% 0%, rgb(37 99 235 / 0.28), transparent 70%),
-      radial-gradient(32rem 20rem at 85% 10%, rgb(96 165 250 / 0.14), transparent 70%);
+  .link-draw:hover,
+  .group:hover .link-draw {
+    background-size: 100% 1px;
   }
 
   /* Form controls */
   .field {
-    @apply w-full rounded-xl border border-navy-600 bg-navy-950/60 px-4 py-3 text-ink placeholder:text-ink-subtle transition-colors;
+    @apply w-full rounded-xl border border-line bg-canvas/40 px-4 py-3.5 text-paper placeholder:text-faint transition-colors;
   }
   .field:hover {
-    @apply border-navy-600;
-    border-color: rgb(96 165 250 / 0.35);
+    border-color: rgb(243 242 238 / 0.3);
   }
   .field:focus {
-    @apply border-sky outline-none;
-    box-shadow: 0 0 0 3px rgb(96 165 250 / 0.2);
+    outline: none;
+    border-color: #F3F2EE;
+    box-shadow: 0 0 0 3px rgb(243 242 238 / 0.12);
   }
   .field[aria-invalid="true"] {
     @apply border-danger;
   }
 }
 
+/* Fine film grain over everything — gives the flat black some texture. */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
 /* ------------------------------------------------------------------
    Motion — restrained, and off for people who prefer reduced motion.
-   Scroll reveals are progressive: content is fully visible without
-   support for scroll-driven animations.
    ------------------------------------------------------------------ */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .animate-rise { animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .delay-1 { animation-delay: 80ms; }
-  .delay-2 { animation-delay: 160ms; }
-  .delay-3 { animation-delay: 240ms; }
-  .delay-4 { animation-delay: 320ms; }
-  .animate-float { animation: float 7s ease-in-out infinite; }
+  .animate-rise { animation: rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .delay-1 { animation-delay: 90ms; }
+  .delay-2 { animation-delay: 180ms; }
+  .delay-3 { animation-delay: 270ms; }
+  .delay-4 { animation-delay: 360ms; }
+  .animate-marquee { animation: marquee 40s linear infinite; }
+  .animate-spin-slow { animation: spin-slow 24s linear infinite; }
 
   @supports (animation-timeline: view()) {
     .reveal {
       animation: rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 22%;
+      animation-range: entry 0% cover 20%;
     }
   }
 }

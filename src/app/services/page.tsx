@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { IconTile } from "@/components/Icon";
 import { CtaBanner, ProcessSteps } from "@/components/sections";
-import { ButtonLink, CheckList, Container, PageHero, Section, SectionHeading } from "@/components/ui";
-import { services } from "@/lib/site";
+import { ButtonLink, CheckList, Container, PageHero, Photo, Section, SectionHeading } from "@/components/ui";
+import { photos, services } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services — Websites, AI & Automation, Digital Support",
@@ -31,17 +30,23 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="Practical digital solutions, built around your business"
+        title={
+          <>
+            Practical digital work, <em>built around your business</em>
+          </>
+        }
         intro="We focus on three areas where small businesses get the most value: a strong website, smarter workflows, and dependable ongoing support."
+        photo={photos.typing}
       >
         <nav aria-label="Service categories">
           <ul className="flex flex-wrap gap-2">
-            {services.map((s) => (
+            {services.map((s, i) => (
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  className="inline-flex rounded-full border border-sky/25 bg-white/[0.03] px-4 py-2 text-sm font-medium text-ink-muted transition-colors hover:border-sky/60 hover:text-ink"
+                  className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors hover:border-paper/50 hover:text-paper"
                 >
+                  <span className="label text-faint">0{i + 1}</span>
                   {s.title}
                 </a>
               </li>
@@ -50,42 +55,45 @@ export default function ServicesPage() {
         </nav>
       </PageHero>
 
-      <div className="py-12 sm:py-16">
+      <div>
         {services.map((s, i) => (
           <section
             key={s.id}
             id={s.id}
             aria-labelledby={`${s.id}-heading`}
-            className="scroll-mt-24 py-10 sm:py-14"
+            className="scroll-mt-24 border-b border-line py-20 sm:py-28"
           >
             <Container>
-              <div
-                className={`reveal grid items-start gap-10 lg:grid-cols-2 lg:gap-16 ${
-                  i % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
-                }`}
-              >
-                <div>
-                  <IconTile name={s.icon} />
-                  <p className="mt-6 text-sm font-semibold text-ink-subtle">0{i + 1}</p>
-                  <h2 id={`${s.id}-heading`} className="mt-2 text-3xl font-semibold sm:text-4xl">
-                    {s.title}
+              <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+                <div className="reveal lg:col-span-5">
+                  <p className="font-serif text-8xl italic leading-none text-faint" aria-hidden="true">
+                    0{i + 1}
+                  </p>
+                  <h2 id={`${s.id}-heading`} className="mt-8 text-5xl leading-[0.98] sm:text-6xl">
+                    {s.title.split(" ").slice(0, -1).join(" ")} <em>{s.title.split(" ").slice(-1)}</em>
                   </h2>
-                  <p className="mt-5 text-lg leading-relaxed text-ink-muted">{details[s.id].lead}</p>
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <ButtonLink href={`/contact?interest=${details[s.id].interest}`} arrow>
-                      Ask about {s.title}
+                  <p className="mt-7 text-lg leading-relaxed text-muted">{details[s.id].lead}</p>
+                  <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+                    <ButtonLink href={`/contact?interest=${details[s.id].interest}`}>
+                      Ask about this service
                     </ButtonLink>
-                    <ButtonLink href="/pricing" variant="secondary">
+                    <ButtonLink href="/pricing" variant="secondary" arrow={false}>
                       See pricing
                     </ButtonLink>
                   </div>
                 </div>
-                <div className="surface p-7 sm:p-8">
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-sky">What&apos;s included</h3>
-                  <CheckList items={s.items} className="mt-5" />
-                  <div className="mt-8 border-t border-sky/10 pt-6">
-                    <h3 className="text-sm font-semibold uppercase tracking-wider text-sky">A good fit for</h3>
-                    <p className="mt-3 leading-relaxed text-ink-muted">{s.goodFor}</p>
+
+                <div className="reveal grid gap-6 lg:col-span-7 lg:grid-cols-[1.15fr_1fr]">
+                  <Photo
+                    photo={s.photo}
+                    className="aspect-[4/5] rounded-[var(--radius-card)] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[28rem]"
+                    sizes="(min-width: 1024px) 30vw, 100vw"
+                  />
+                  <div className="glass flex flex-col rounded-[var(--radius-card)] p-7">
+                    <h3 className="label text-faint">What&apos;s included</h3>
+                    <CheckList items={s.items} className="mt-5 text-[15px]" />
+                    <h3 className="label mt-auto pt-10 text-faint">A good fit for</h3>
+                    <p className="mt-3 leading-relaxed text-paper/80">{s.goodFor}</p>
                   </div>
                 </div>
               </div>
@@ -94,17 +102,22 @@ export default function ServicesPage() {
         ))}
       </div>
 
-      <Section labelledBy="scope-heading" className="border-y border-sky/10 bg-navy-950/40">
+      <Section tone="light" labelledBy="scope-heading">
         <Container>
-          <div className="reveal grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+          <div className="reveal grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
             <SectionHeading
               eyebrow="Our commitment"
-              title={<span id="scope-heading">Clear scope. No surprises.</span>}
+              id="scope-heading"
+              title={
+                <>
+                  Clear scope. <em>No surprises.</em>
+                </>
+              }
             />
-            <div className="space-y-5 text-lg leading-relaxed text-ink-muted">
+            <div className="space-y-6 text-lg leading-relaxed text-canvas/70 lg:pt-14">
               <p>
-                Every project starts with a conversation about what you actually need. We then agree on
-                the scope, deliverables, and price in writing before any work begins.
+                Every project starts with a conversation about what you actually need. We then agree on the
+                scope, deliverables, and price in writing before any work begins.
               </p>
               <p>
                 We&apos;ll only commit to what we&apos;ve agreed together, and we&apos;ll be upfront if something
@@ -112,27 +125,24 @@ export default function ServicesPage() {
               </p>
             </div>
           </div>
-        </Container>
-      </Section>
-
-      <Section labelledBy="process-heading">
-        <Container>
-          <SectionHeading
-            eyebrow="How we work"
-            title={<span id="process-heading">From first call to ongoing support</span>}
-            align="center"
-          />
-          <div className="mt-14">
-            <ProcessSteps />
+          <div className="mt-20">
+            <ProcessSteps tone="light" />
           </div>
         </Container>
       </Section>
 
-      <CtaBanner
-        title="Not sure which service you need?"
-        body="That's completely fine. Tell us about your business and the problem you'd like to solve, and we'll recommend a sensible starting point."
-        primary={{ href: "/contact?interest=unsure", label: "Get a Recommendation" }}
-      />
+      <div className="py-3">
+        <CtaBanner
+          title={
+            <>
+              Not sure which service <em>you need?</em>
+            </>
+          }
+          body="That's completely fine. Tell us about your business and the problem you'd like to solve, and we'll recommend a sensible starting point."
+          primary={{ href: "/contact?interest=unsure", label: "Get a Recommendation" }}
+          photo={photos.archCurve}
+        />
+      </div>
     </>
   );
 }
