@@ -29,6 +29,18 @@ export function Footer() {
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted">
               {site.positioning} Websites, practical AI &amp; automation, and dependable digital support.
             </p>
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-6 inline-flex items-center gap-2.5 text-sm text-paper"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line transition-colors group-hover:border-paper/60">
+                <Icon name="instagram" className="h-4 w-4" />
+              </span>
+              <span className="link-draw">{site.instagramHandle}</span>
+              <span className="sr-only"> on Instagram (opens in a new tab)</span>
+            </a>
           </div>
 
           <nav aria-label="Footer">

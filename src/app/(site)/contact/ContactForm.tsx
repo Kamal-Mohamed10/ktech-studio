@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Icon } from "@/components/Icon";
+import { InstagramButtons } from "@/components/Instagram";
 import {
   contactFields,
   emptyContactValues,
@@ -170,6 +171,10 @@ export function ContactForm() {
           </a>
           .
         </p>
+        <div className="mt-10 w-full max-w-md border-t border-line pt-8">
+          <p className="text-sm text-muted">While you wait, follow along or say hi on Instagram.</p>
+          <InstagramButtons className="mt-4 justify-center" />
+        </div>
       </div>
     );
   }
@@ -217,6 +222,10 @@ export function ContactForm() {
               </a>
             </span>
           </div>
+          <p className="mt-5 border-t border-paper/15 pt-4 text-sm text-muted">
+            You can also send us a DM on Instagram:
+          </p>
+          <InstagramButtons className="mt-3" />
         </div>
       )}
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Icon } from "@/components/Icon";
+import { InstagramButtons } from "@/components/Instagram";
 import { Container, Photo, SectionHeading } from "@/components/ui";
 import { photos, site } from "@/lib/site";
 import { ContactForm } from "./ContactForm";
@@ -100,6 +101,14 @@ export default function ContactPage() {
                 <Icon name="mail" className="h-4 w-4 shrink-0 text-muted" />
                 <span className="link-draw min-w-0 [overflow-wrap:anywhere]">{site.email}</span>
               </a>
+            </div>
+
+            <div className="mt-12">
+              <h2 className="label text-faint">Prefer Instagram?</h2>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+                Follow {site.instagramHandle} to see what we&apos;re building, or send us a DM with a quick question.
+              </p>
+              <InstagramButtons className="mt-5" />
             </div>
           </aside>
 

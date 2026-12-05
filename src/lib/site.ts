@@ -11,6 +11,10 @@ export const site = {
     "KTech Studio helps small businesses improve their online presence, attract customer inquiries, and simplify everyday operations through websites, practical AI solutions, automation, and digital support.",
   // Temporary business inbox. Change it here and in CONTACT_TO_EMAIL (see .env.example).
   email: "adenyaroerealty@gmail.com",
+  instagram: "https://www.instagram.com/ktech.studio/",
+  instagramHandle: "@ktech.studio",
+  // Opens a direct message to the account in the Instagram app or website.
+  instagramDm: "https://ig.me/m/ktech.studio",
   // Used for canonical links, sitemap and social images (server-side only).
   // Set NEXT_PUBLIC_SITE_URL once you have a custom domain; on Vercel it otherwise
   // falls back to the project's production URL.
@@ -73,7 +77,8 @@ export type IconName =
   | "check"
   | "arrow"
   | "mail"
-  | "layers";
+  | "layers"
+  | "instagram";
 
 export const services = [
   {

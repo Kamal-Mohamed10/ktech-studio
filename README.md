@@ -54,28 +54,36 @@ Portfolio rule: only add real KTech Studio work, independently built products, o
 
 ## Contact form setup
 
-The form posts to a Server Action (`src/app/contact/actions.ts`). It validates on both browser and server (`src/lib/contact.ts`) and delivers inquiries by email through [Resend](https://resend.com). It calls Resend's REST API directly, so no extra package is needed.
+Every inquiry submitted on `/contact` is emailed to the business through [Resend](https://resend.com). The form posts to a Server Action (`src/app/(site)/contact/actions.ts`), validates on both browser and server (`src/lib/contact.ts`), and calls Resend's REST API directly, so no extra package is needed. The email's **Reply-To** is the visitor's address, so you can just hit Reply.
 
-**Until it's configured, nothing is delivered.** The form tells visitors plainly that their message wasn't sent and gives them a one-click email link with their inquiry pre-filled. The server also logs a warning. It never pretends a submission went through.
+**Until `RESEND_API_KEY` is set, nothing is delivered.** The form tells visitors plainly that their message wasn't sent and offers a pre-filled email link plus Instagram (follow / DM). The server also logs a warning. It never pretends a submission went through.
 
-To turn on delivery:
+### Quick start (5 minutes, no domain needed)
 
-1. Create a free Resend account and an API key.
-2. Verify your sending domain in Resend (Domains → Add domain, then add the DNS records it shows). For a quick test before a domain is verified you can send from `onboarding@resend.dev`, but Resend then only delivers to your own Resend account email.
-3. Set these environment variables in `.env.local` locally, and in Vercel → Project → Settings → Environment Variables for production:
+1. Sign up at [resend.com](https://resend.com) **using `adenyaroerealty@gmail.com`** (the inbox that should receive inquiries).
+2. In Resend, go to **API Keys → Create API Key** (permission: *Sending access*) and copy it.
+3. In Vercel → this project → **Settings → Environment Variables**, add `RESEND_API_KEY` with that value (Production and Preview).
+4. Redeploy, then send yourself a test inquiry from `/contact`.
 
-| Variable                | Example                                     | Notes                                       |
-| ----------------------- | ------------------------------------------- | ------------------------------------------- |
-| `RESEND_API_KEY`        | `re_...`                                    | **Secret.** Server-only; never prefix with `NEXT_PUBLIC_`. |
-| `CONTACT_TO_EMAIL`      | `adenyaroerealty@gmail.com`                 | Where inquiries go. Comma-separate for several. |
-| `CONTACT_FROM_EMAIL`    | `KTech Studio <hello@yourdomain.com>`       | Must use a domain verified in Resend.       |
-| `NEXT_PUBLIC_SITE_URL`  | `https://yourdomain.com`                    | Canonical URL for SEO. Optional on Vercel (falls back to the production URL). |
+That's it. With no other settings, inquiries go to the business email in `src/lib/site.ts` and are sent from Resend's test sender `onboarding@resend.dev`. Resend only lets that sender deliver to the email your Resend account was created with, which is why step 1 matters.
 
-4. Redeploy, then send a test inquiry from `/contact`. Inquiry emails set **Reply-To** to the visitor's address, so you can reply directly.
+### Later: your own domain (recommended)
 
-Want a different provider (Formspree, SendGrid, Postmark, a CRM)? Replace the `fetch` call in `submitContact` in `src/app/contact/actions.ts`. Nothing else needs to change.
+Once you have a domain, verify it in Resend (**Domains → Add domain**, then add the DNS records it shows) and set:
+
+| Variable                    | Example                               | Purpose                                                   |
+| --------------------------- | ------------------------------------- | --------------------------------------------------------- |
+| `CONTACT_FROM_EMAIL`        | `KTech Studio <hello@yourdomain.com>` | Send from your own domain (better deliverability).        |
+| `CONTACT_TO_EMAIL`          | `you@yourdomain.com, partner@…`       | Change or add inboxes that receive inquiries.             |
+| `CONTACT_SEND_CONFIRMATION` | `true`                                | Also email the visitor a "we received your inquiry" note with a link to Instagram. |
+
+Want a different provider (Formspree, SendGrid, Postmark, a CRM)? Replace the `sendEmail` function in `src/app/(site)/contact/actions.ts`. Nothing else needs to change.
 
 Built-in spam protection is a hidden honeypot field. If spam becomes a problem, add rate limiting (for example with Vercel's firewall) or a CAPTCHA service.
+
+### Instagram
+
+The Instagram account (`site.instagram`, `site.instagramDm` in `src/lib/site.ts`) appears on the contact page, after a successful inquiry, in the "not sent" fallback, and in the footer. "Send us a DM" uses Instagram's official `ig.me/m/<handle>` link, which opens a direct message in the app or website.
 
 ## Deploying to Vercel
 
@@ -93,7 +101,7 @@ src/
     globals.css           Design tokens (colors, fonts) and shared styles
     page.tsx              Home
     services/ pricing/ work/ about/ contact/   Pages
-    contact/actions.ts    Server Action that sends inquiries
+    contact/actions.ts    Server Action that emails inquiries via Resend
     contact/ContactForm.tsx  Accessible client-side form
     sitemap.ts robots.ts icon.svg opengraph-image.tsx not-found.tsx
   components/             Reusable UI: Header, Footer, Logo, Icon, ui, sections, ProjectCard, ProjectMock
