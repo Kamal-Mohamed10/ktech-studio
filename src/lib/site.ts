@@ -1,0 +1,331 @@
+/**
+ * Central content and configuration for the KTech Studio website.
+ * Edit copy, prices, and contact details here — every page reads from this file.
+ */
+
+export const site = {
+  name: "KTech Studio",
+  tagline: "Build smarter. Grow further.",
+  positioning: "Digital solutions partner for small businesses.",
+  description:
+    "KTech Studio helps small businesses improve their online presence, attract customer inquiries, and simplify everyday operations through websites, practical AI solutions, automation, and digital support.",
+  // Temporary business inbox. Change it here and in CONTACT_TO_EMAIL (see .env.example).
+  email: "adenyaroerealty@gmail.com",
+  // Used for canonical links, sitemap and social images (server-side only).
+  // Set NEXT_PUBLIC_SITE_URL once you have a custom domain; on Vercel it otherwise
+  // falls back to the project's production URL.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
+} as const;
+
+export const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/work", label: "Our Work" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+] as const;
+
+export type IconName =
+  | "browser"
+  | "spark"
+  | "growth"
+  | "search"
+  | "inbox"
+  | "clock"
+  | "phone"
+  | "compass"
+  | "code"
+  | "rocket"
+  | "lifebuoy"
+  | "check"
+  | "arrow"
+  | "mail"
+  | "layers";
+
+export const services = [
+  {
+    id: "websites",
+    icon: "browser" as IconName,
+    title: "Website Development",
+    summary:
+      "Professional, mobile-friendly websites that explain what you do and make it easy for customers to reach you.",
+    items: [
+      "Responsive business websites",
+      "Landing pages for offers and campaigns",
+      "Contact and inquiry forms",
+      "Booking and appointment integrations",
+    ],
+    goodFor:
+      "Businesses without a website, or with one that is outdated, slow, or hard to use on a phone.",
+  },
+  {
+    id: "automation",
+    icon: "spark" as IconName,
+    title: "AI & Automation",
+    summary:
+      "Practical tools that capture leads, respond to inquiries, and take repetitive tasks off your plate.",
+    items: [
+      "Lead capture and inquiry routing",
+      "Inquiry handling and first responses",
+      "Follow-up reminders and sequences",
+      "Automating repetitive admin workflows",
+    ],
+    goodFor:
+      "Owners who lose time to the same manual steps every week, or who miss inquiries when they are busy.",
+  },
+  {
+    id: "growth",
+    icon: "growth" as IconName,
+    title: "Digital Growth & Support",
+    summary:
+      "Ongoing help so your online presence stays accurate, findable, and working properly.",
+    items: [
+      "Basic SEO setup",
+      "Online presence improvements",
+      "Website maintenance and updates",
+      "Technical support",
+    ],
+    goodFor:
+      "Businesses that want someone dependable to keep their website and online listings in good shape.",
+  },
+] as const;
+
+export const challenges = [
+  {
+    icon: "search" as IconName,
+    title: "Customers can't find you",
+    body: "Without a clear website, people searching for what you offer end up with a competitor instead.",
+  },
+  {
+    icon: "phone" as IconName,
+    title: "Your site doesn't work on phones",
+    body: "Most visitors arrive on mobile. An outdated or clumsy site quietly sends them away.",
+  },
+  {
+    icon: "inbox" as IconName,
+    title: "Inquiries slip through the cracks",
+    body: "Messages spread across email, DMs, and voicemail are easy to miss when you're busy running the business.",
+  },
+  {
+    icon: "clock" as IconName,
+    title: "Admin eats your week",
+    body: "Repetitive follow-ups and manual data entry take time you'd rather spend with customers.",
+  },
+] as const;
+
+export const processSteps = [
+  {
+    icon: "compass" as IconName,
+    title: "Discover",
+    body: "We learn about your business, your customers, and what you need the project to do. You get a clear scope and price before any work begins.",
+  },
+  {
+    icon: "code" as IconName,
+    title: "Build",
+    body: "We design and build your website or workflow, sharing progress so you can give feedback during the agreed revision rounds.",
+  },
+  {
+    icon: "rocket" as IconName,
+    title: "Launch",
+    body: "We test on phones, tablets, and desktops, connect your forms and integrations, and take it live.",
+  },
+  {
+    icon: "lifebuoy" as IconName,
+    title: "Support",
+    body: "After launch, we're available for questions, updates, and ongoing care through a Website Care plan if you want one.",
+  },
+] as const;
+
+export type Plan = {
+  id: string;
+  name: string;
+  price: string;
+  cadence?: string;
+  blurb: string;
+  features: string[];
+  featured?: boolean;
+};
+
+export const plans: Plan[] = [
+  {
+    id: "launch",
+    name: "KTech Launch",
+    price: "$350",
+    blurb: "A professional one-page site to get your business online.",
+    features: [
+      "One-page responsive website",
+      "Business information and services",
+      "Contact form or contact links",
+      "Basic SEO setup",
+      "One revision round",
+    ],
+  },
+  {
+    id: "business",
+    name: "KTech Business",
+    price: "$750",
+    blurb: "A complete multi-page website for an established small business.",
+    features: [
+      "Up to five pages",
+      "Responsive design",
+      "Contact and inquiry forms",
+      "Google Maps integration",
+      "Basic SEO setup",
+      "Two revision rounds",
+    ],
+    featured: true,
+  },
+  {
+    id: "growth",
+    name: "KTech Growth",
+    price: "$1,250+",
+    blurb: "A custom site with lead capture and an agreed automation workflow.",
+    features: [
+      "Custom website",
+      "Advanced lead capture",
+      "Agreed AI or automation workflow",
+      "Booking or appointment integrations",
+      "Lead tracking",
+      "Three revision rounds",
+    ],
+  },
+];
+
+export const carePlan: Plan = {
+  id: "care",
+  name: "Website Care",
+  price: "$99",
+  cadence: "/month",
+  blurb: "Ongoing care to keep your website accurate and working.",
+  features: [
+    "Minor website updates",
+    "Form checks and monitoring",
+    "Technical support within agreed scope",
+  ],
+};
+
+export const pricingNote =
+  "All prices are starting prices. Final pricing is confirmed in writing after we agree on scope. Domains, hosting, paid third-party integrations, and work outside the agreed scope may be charged separately.";
+
+/** Options for the contact form's “Service interest” field. */
+export const serviceInterests = [
+  { value: "website", label: "Website Development" },
+  { value: "automation", label: "AI & Automation" },
+  { value: "growth", label: "Digital Growth & Support" },
+  { value: "launch", label: "KTech Launch package ($350)" },
+  { value: "business", label: "KTech Business package ($750)" },
+  { value: "growth-package", label: "KTech Growth package ($1,250+)" },
+  { value: "care", label: "Website Care plan ($99/month)" },
+  { value: "unsure", label: "Not sure yet — I'd like advice" },
+] as const;
+
+export type ServiceInterest = (typeof serviceInterests)[number]["value"];
+
+/** Maps ?interest= values used in links across the site to form options. */
+export const interestAliases: Record<string, ServiceInterest> = {
+  websites: "website",
+  website: "website",
+  automation: "automation",
+  growth: "growth",
+  launch: "launch",
+  business: "business",
+  "growth-package": "growth-package",
+  care: "care",
+};
+
+export type WorkCategory = "websites" | "products" | "concepts";
+
+export const workCategories: { id: WorkCategory; label: string; description: string }[] = [
+  {
+    id: "websites",
+    label: "Website Projects",
+    description: "Websites designed and built by KTech Studio.",
+  },
+  {
+    id: "products",
+    label: "Digital Products & Automation",
+    description: "Tools and prototypes we develop independently.",
+  },
+  {
+    id: "concepts",
+    label: "Concept Designs",
+    description:
+      "Demonstrations made for fictional businesses to show what we can build. Not client work.",
+  },
+];
+
+export type Project = {
+  slug: string;
+  category: WorkCategory;
+  title: string;
+  label: string; // honest status label shown on the card
+  summary: string;
+  highlights: string[];
+  mock: "studio" | "leadflow" | "barber" | "cafe" | "cleaning";
+  featured?: boolean;
+};
+
+/**
+ * Portfolio entries. Only real KTech Studio work, independently built products,
+ * or clearly labeled concepts belong here — never invented clients or results.
+ */
+export const projects: Project[] = [
+  {
+    slug: "ktech-studio-website",
+    category: "websites",
+    title: "KTech Studio Website",
+    label: "Studio project",
+    summary:
+      "The site you're on: a fast, accessible, multi-page business website with a real inquiry form and clear pricing.",
+    highlights: ["Next.js + Tailwind CSS", "Accessible navigation and forms", "Responsive on every screen size"],
+    mock: "studio",
+    featured: true,
+  },
+  {
+    slug: "lead-flow",
+    category: "products",
+    title: "Lead Flow",
+    label: "Product concept · Prototype",
+    summary:
+      "An independently developed prototype for capturing inquiries in one place, tracking each lead's status, and prompting timely follow-ups.",
+    highlights: ["Unified inquiry inbox", "Lead status tracking", "Follow-up reminders"],
+    mock: "leadflow",
+    featured: true,
+  },
+  {
+    slug: "barber-booking-concept",
+    category: "concepts",
+    title: "Northside Barber Co.",
+    label: "Concept design · Fictional business",
+    summary:
+      "A booking-first website concept for a neighborhood barbershop: services and prices up front, with appointment booking one tap away.",
+    highlights: ["Booking integration layout", "Service menu with prices", "Mobile-first design"],
+    mock: "barber",
+    featured: true,
+  },
+  {
+    slug: "cafe-concept",
+    category: "concepts",
+    title: "Harvest Table Café",
+    label: "Concept design · Fictional business",
+    summary:
+      "A warm, simple café website concept with menu highlights, opening hours, location map, and catering inquiries.",
+    highlights: ["Menu and hours at a glance", "Google Maps section", "Catering inquiry form"],
+    mock: "cafe",
+  },
+  {
+    slug: "cleaning-concept",
+    category: "concepts",
+    title: "Brightpath Cleaning",
+    label: "Concept design · Fictional business",
+    summary:
+      "A quote-request website concept for a home cleaning service, with a guided form that collects the details needed to price a job.",
+    highlights: ["Guided quote request", "Service area and FAQs", "Automated confirmation email flow"],
+    mock: "cleaning",
+  },
+];

@@ -1,0 +1,91 @@
+# KTech Studio — Website
+
+The official website for **KTech Studio**: *Build smarter. Grow further.*
+A digital solutions partner for small businesses.
+
+Built with **Next.js 16** (App Router), **React 19**, **Tailwind CSS 4** and TypeScript.
+
+## Pages
+
+| Route       | Purpose                                                                    |
+| ----------- | -------------------------------------------------------------------------- |
+| `/`         | Home: hero, common challenges, services, featured work, process, CTA       |
+| `/services` | The three service categories, with anchors `#websites`, `#automation`, `#growth` |
+| `/pricing`  | Starting packages, Website Care plan, pricing notes, FAQs                  |
+| `/work`     | Portfolio: Website Projects, Digital Products & Automation, Concept Designs |
+| `/about`    | Who KTech Studio is and how it works                                       |
+| `/contact`  | Inquiry form with real server-side submission                              |
+
+Also generated: `sitemap.xml`, `robots.txt`, a favicon (`src/app/icon.svg`) and a social share image (`src/app/opengraph-image.tsx`).
+
+## Getting started
+
+```bash
+npm install
+cp .env.example .env.local   # then fill in the values (see below)
+npm run dev                  # http://localhost:3000
+```
+
+Other scripts: `npm run build` (production build), `npm start` (serve the build), `npm run lint`.
+
+## Editing content
+
+Almost all copy lives in **`src/lib/site.ts`**: business details, email, navigation, services, process steps, pricing packages, the pricing note, contact-form service options, and portfolio projects. Change it there and every page updates.
+
+Portfolio rule: only add real KTech Studio work, independently built products, or **clearly labeled** concept designs. Never add invented clients, testimonials, or results. Add a testimonials section only once you have genuine, approved testimonials.
+
+## Contact form setup
+
+The form posts to a Server Action (`src/app/contact/actions.ts`). It validates on both browser and server (`src/lib/contact.ts`) and delivers inquiries by email through [Resend](https://resend.com). It calls Resend's REST API directly, so no extra package is needed.
+
+**Until it's configured, nothing is delivered.** The form tells visitors plainly that their message wasn't sent and gives them a one-click email link with their inquiry pre-filled. The server also logs a warning. It never pretends a submission went through.
+
+To turn on delivery:
+
+1. Create a free Resend account and an API key.
+2. Verify your sending domain in Resend (Domains → Add domain, then add the DNS records it shows). For a quick test before a domain is verified you can send from `onboarding@resend.dev`, but Resend then only delivers to your own Resend account email.
+3. Set these environment variables in `.env.local` locally, and in Vercel → Project → Settings → Environment Variables for production:
+
+| Variable                | Example                                     | Notes                                       |
+| ----------------------- | ------------------------------------------- | ------------------------------------------- |
+| `RESEND_API_KEY`        | `re_...`                                    | **Secret.** Server-only; never prefix with `NEXT_PUBLIC_`. |
+| `CONTACT_TO_EMAIL`      | `adenyaroerealty@gmail.com`                 | Where inquiries go. Comma-separate for several. |
+| `CONTACT_FROM_EMAIL`    | `KTech Studio <hello@yourdomain.com>`       | Must use a domain verified in Resend.       |
+| `NEXT_PUBLIC_SITE_URL`  | `https://yourdomain.com`                    | Canonical URL for SEO. Optional on Vercel (falls back to the production URL). |
+
+4. Redeploy, then send a test inquiry from `/contact`. Inquiry emails set **Reply-To** to the visitor's address, so you can reply directly.
+
+Want a different provider (Formspree, SendGrid, Postmark, a CRM)? Replace the `fetch` call in `submitContact` in `src/app/contact/actions.ts`. Nothing else needs to change.
+
+Built-in spam protection is a hidden honeypot field. If spam becomes a problem, add rate limiting (for example with Vercel's firewall) or a CAPTCHA service.
+
+## Deploying to Vercel
+
+1. Push this repository to GitHub.
+2. In Vercel, choose **Add New → Project** and import the repo. The defaults (Framework: Next.js, `npm run build`) are correct.
+3. Add the environment variables above.
+4. Deploy. Add your custom domain under Project → Settings → Domains, then set `NEXT_PUBLIC_SITE_URL` to it and redeploy.
+
+## Project structure
+
+```
+src/
+  app/
+    layout.tsx            Root layout: fonts, metadata, header, footer
+    globals.css           Design tokens (colors, fonts) and shared styles
+    page.tsx              Home
+    services/ pricing/ work/ about/ contact/   Pages
+    contact/actions.ts    Server Action that sends inquiries
+    contact/ContactForm.tsx  Accessible client-side form
+    sitemap.ts robots.ts icon.svg opengraph-image.tsx not-found.tsx
+  components/             Reusable UI: Header, Footer, Logo, Icon, ui, sections, ProjectCard, ProjectMock
+  lib/
+    site.ts               All site content and configuration
+    contact.ts            Shared form validation and types
+```
+
+## Design system
+
+- Colors: dark navy `#0B1730`, electric blue `#2563EB`, light blue `#60A5FA`, light text `#EAF1FF`. Defined as Tailwind theme tokens (`navy-900`, `brand`, `sky`, `ink`) in `globals.css`.
+- Type: Sora for headings, Plus Jakarta Sans for body text (self-hosted via `next/font`).
+- Motion is subtle and switched off for visitors who prefer reduced motion. Scroll reveals use CSS scroll-driven animations, so content is always visible in browsers without support.
