@@ -106,7 +106,7 @@ export default function ContactPage() {
             <div className="mt-12">
               <h2 className="label text-faint">Prefer Instagram?</h2>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-                Follow {site.instagramHandle} to see what we&apos;re building, or send us a DM with a quick question.
+                Follow {site.instagramHandle} to see what we&apos;re building and get in touch.
               </p>
               <InstagramButtons className="mt-5" />
             </div>

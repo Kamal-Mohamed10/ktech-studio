@@ -15,6 +15,7 @@ import {
   type ContactState,
   type ContactValues,
 } from "@/lib/contact";
+import { sendViaFormSubmit } from "@/lib/formsubmit";
 import { interestAliases, serviceInterests, site } from "@/lib/site";
 import { submitContact } from "./actions";
 
@@ -95,7 +96,10 @@ export function ContactForm() {
   const preselected =
     requested === "unsure" ? "unsure" : (interestAliases[requested] ?? "");
 
-  const [state, formAction, pending] = useActionState(submitContact, initialState);
+  const [state, formAction, actionPending] = useActionState(submitContact, initialState);
+  // Browser-side delivery (FormSubmit) after the server has validated the inquiry.
+  const [delivery, setDelivery] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const pending = actionPending || delivery === "sending";
   const [values, setValues] = useState<ContactValues>({ ...emptyContactValues, interest: preselected });
   const [errors, setErrors] = useState<ContactErrors>({});
   const [focusTarget, setFocusTarget] = useState(0);
@@ -111,7 +115,27 @@ export function ContactForm() {
       setErrors(state.errors);
       setFocusTarget((n) => n + 1);
     }
+    setDelivery(state.status === "deliver_in_browser" ? "sending" : "idle");
   }
+
+  // Send the validated inquiry from the browser when the server asks us to.
+  useEffect(() => {
+    if (state.status !== "deliver_in_browser") return;
+    let cancelled = false;
+    sendViaFormSubmit(state.to, state.values)
+      .then(() => !cancelled && setDelivery("sent"))
+      .catch((err) => {
+        console.error("[contact] Inquiry delivery failed:", err);
+        if (!cancelled) setDelivery("failed");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [state]);
+
+  const succeeded = state.status === "success" || delivery === "sent";
+  const failed = state.status === "error" || delivery === "failed";
+  const firstName = values.name.trim().split(" ")[0] ?? "";
 
   // Move focus to the first invalid field, or to the status message.
   useEffect(() => {
@@ -122,10 +146,8 @@ export function ContactForm() {
   }, [focusTarget]);
 
   useEffect(() => {
-    if (state.status === "success" || state.status === "not_configured" || state.status === "error") {
-      statusRef.current?.focus();
-    }
-  }, [state]);
+    if (succeeded || failed) statusRef.current?.focus();
+  }, [succeeded, failed]);
 
   const update =
     (field: ContactField) =>
@@ -149,7 +171,7 @@ export function ContactForm() {
   const describedBy = (f: ContactField, hasHint = false) =>
     errors[f] ? `${f}-error` : hasHint ? `${f}-hint` : undefined;
 
-  if (state.status === "success") {
+  if (succeeded) {
     return (
       <div
         ref={statusRef}
@@ -161,7 +183,7 @@ export function ContactForm() {
           <Icon name="check" className="h-7 w-7" strokeWidth={2.5} />
         </span>
         <h2 className="mt-8 text-3xl sm:text-4xl">
-          Thank you{state.name ? `, ${state.name}` : ""} — your message has been sent.
+          Thank you{firstName ? `, ${firstName}` : ""} — your message has been sent.
         </h2>
         <p className="mt-3 max-w-md text-muted">
           We&apos;ve received your inquiry and will reply to the email address you provided. If it&apos;s
@@ -179,7 +201,7 @@ export function ContactForm() {
     );
   }
 
-  const fallback = state.status === "not_configured" || state.status === "error";
+  const fallback = failed;
   const messageLength = values.message.trim().length;
 
   return (
@@ -198,14 +220,10 @@ export function ContactForm() {
           role="alert"
           className="mb-8 rounded-2xl border border-paper/25 bg-paper/[0.06] p-5 focus:outline-none"
         >
-          <p className="font-medium text-paper">
-            {state.status === "not_configured"
-              ? "Your message has not been sent — online submissions aren't connected yet."
-              : "Sorry — something went wrong and your message was not sent."}
-          </p>
+          <p className="font-medium text-paper">We couldn&apos;t send your message just now.</p>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            Please email us directly instead. The button below opens your email app with everything
-            you&apos;ve written already filled in.
+            Sorry about that. Please email us instead — the button below opens your email app with
+            everything you&apos;ve written already filled in — and we&apos;ll get back to you.
           </p>
           <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
@@ -223,7 +241,7 @@ export function ContactForm() {
             </span>
           </div>
           <p className="mt-5 border-t border-paper/15 pt-4 text-sm text-muted">
-            You can also send us a DM on Instagram:
+            You can also reach us on Instagram:
           </p>
           <InstagramButtons className="mt-3" />
         </div>

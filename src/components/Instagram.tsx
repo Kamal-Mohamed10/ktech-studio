@@ -1,7 +1,7 @@
 import { site } from "@/lib/site";
 import { Icon } from "./Icon";
 
-/** "Follow" and "Send a DM" buttons for the studio's Instagram. */
+/** "Follow" button for the studio's Instagram. */
 export function InstagramButtons({
   className = "",
 }: {
@@ -19,16 +19,6 @@ export function InstagramButtons({
       >
         <Icon name="instagram" className="h-4 w-4" />
         Follow {site.instagramHandle}
-        <span className="sr-only"> on Instagram (opens in a new tab)</span>
-      </a>
-      <a
-        href={site.instagramDm}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${base} border border-line text-paper hover:border-paper/60 hover:bg-paper/[0.06]`}
-      >
-        <Icon name="mail" className="h-4 w-4" />
-        Send us a DM
         <span className="sr-only"> on Instagram (opens in a new tab)</span>
       </a>
     </div>

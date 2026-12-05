@@ -80,7 +80,7 @@ export type ContactState =
   | { status: "idle" }
   | { status: "invalid"; errors: ContactErrors; values: ContactValues }
   | { status: "success"; name: string }
-  /** No email provider configured — nothing was sent. */
-  | { status: "not_configured"; values: ContactValues }
-  /** Provider configured but delivery failed. */
+  /** Validated on the server; the browser should now send it via FormSubmit. */
+  | { status: "deliver_in_browser"; values: ContactValues; to: string[] }
+  /** Delivery failed. */
   | { status: "error"; values: ContactValues };
